@@ -1,0 +1,577 @@
+/* Custom CSS for Authentication Page */
+
+/* Custom Properties */
+:root {
+    --primary-color: #667EEA;
+    --primary-dark: #5a6fd8;
+    --accent-color: #16d1db;
+    --text-color: #111212;
+    --bg-light: #f8fafc;
+    --border-color: #e2e8f0;
+}
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+/* Container Styles */
+.auth-container {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.main-container {
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 600px;
+}
+
+/* Top Navigation */
+.top-nav {
+    background: var(--bg-light);
+    padding: 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: #64748b;
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+/* Split Layout */
+.split-layout {
+    display: flex;
+    min-height: 600px;
+}
+
+/* Left Panel - Form */
+.form-panel {
+    width: 50%;
+    background: var(--bg-light);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.logo-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--primary-color) 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+}
+
+.brand-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.welcome-title {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.welcome-title h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Form Styles */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.input-group {
+    position: relative;
+}
+
+.form-input {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-bottom: 2px solid var(--border-color);
+    background: transparent;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    outline: none;
+}
+
+.form-input:focus {
+    border-color: var(--primary-color);
+}
+
+.form-input::placeholder {
+    color: #94a3b8;
+}
+
+/* Checkbox and Forgot Password */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--primary-color);
+}
+
+.checkbox-group label {
+    color: #64748b;
+    font-size: 0.875rem;
+}
+
+.forgot-password {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: text-decoration 0.3s ease;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* Submit Button */
+.submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transform: scale(1);
+}
+
+.submit-btn:hover {
+    background: var(--primary-dark);
+    transform: scale(1.02);
+}
+
+/* Switch Form Link */
+.switch-form {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.switch-form span {
+    color: #64748b;
+}
+
+.switch-form button {
+    color: var(--primary-color);
+    background: none;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+.switch-form button:hover {
+    color: var(--primary-dark);
+}
+
+/* Language Toggle */
+.language-toggle {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.language-toggle button {
+    background: #e2e8f0;
+    color: #475569;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.language-toggle button:hover {
+    background: #cbd5e1;
+}
+
+/* Right Panel - Illustration */
+.illustration-panel {
+    width: 50%;
+    background: var(--primary-dark);
+    padding: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Abstract Icons */
+.abstract-icons {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.icon-circle {
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.875rem;
+}
+
+/* Browser Window */
+.browser-window {
+    position: relative;
+    z-index: 10;
+    width: 20rem;
+    height: 16rem;
+    background: #1f2937;
+    border-radius: 8px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    padding: 1.5rem;
+}
+
+.lock-icon {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.lock-circle {
+    width: 4rem;
+    height: 4rem;
+    background: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.75rem;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.browser-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.browser-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.browser-input-row i {
+    color: var(--primary-color);
+    width: 1rem;
+}
+
+.browser-input-placeholder {
+    flex: 1;
+    height: 0.75rem;
+    background: #4b5563;
+    border-radius: 2px;
+}
+
+/* Characters */
+.characters {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+}
+
+.character {
+    position: relative;
+}
+
+.character-body {
+    width: 4rem;
+    height: 6rem;
+    border-radius: 2rem 2rem 0 0;
+}
+
+.character-head {
+    position: absolute;
+    top: -0.5rem;
+    left: 1rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+}
+
+.character-arm {
+    position: absolute;
+    top: 2rem;
+    width: 1.5rem;
+    height: 2rem;
+    border-radius: 1rem;
+}
+
+.character-arm.left {
+    left: -0.5rem;
+    transform: rotate(-12deg);
+}
+
+.character-arm.right {
+    right: -0.5rem;
+    transform: rotate(12deg);
+}
+
+.character-pants {
+    position: absolute;
+    bottom: 0;
+    width: 1rem;
+    height: 2.5rem;
+    border-radius: 0 0 1rem 1rem;
+}
+
+.character-shoes {
+    position: absolute;
+    bottom: 0;
+    width: 1rem;
+    height: 0.5rem;
+    border-radius: 0 0 0.5rem 0.5rem;
+}
+
+/* Character Colors */
+.character-1 .character-body { background: #fbbf24; }
+.character-1 .character-head { background: #f59e0b; }
+.character-1 .character-arm { background: #fbbf24; }
+.character-1 .character-pants { background: #1d4ed8; }
+.character-1 .character-shoes { background: #1f2937; }
+
+.character-2 .character-body { background: #a78bfa; }
+.character-2 .character-head { background: #c4b5fd; }
+.character-2 .character-arm { background: #a78bfa; }
+
+/* Desk and Chair */
+.desk {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 5rem;
+    height: 1rem;
+    background: #374151;
+    border-radius: 8px;
+}
+
+.chair {
+    position: absolute;
+    bottom: 1rem;
+    left: 2rem;
+    width: 2rem;
+    height: 2rem;
+    background: #3b82f6;
+    border-radius: 50%;
+}
+
+.laptop {
+    position: absolute;
+    bottom: 2rem;
+    left: 3.5rem;
+    width: 2rem;
+    height: 1rem;
+    background: #d1d5db;
+    border-radius: 4px;
+}
+
+.smartphone {
+    position: absolute;
+    top: 3rem;
+    left: 0.5rem;
+    width: 1.5rem;
+    height: 2rem;
+    background: #374151;
+    border-radius: 4px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .split-layout {
+        flex-direction: column;
+    }
+    
+    .form-panel,
+    .illustration-panel {
+        width: 100%;
+    }
+    
+    .form-panel {
+        padding: 2rem;
+    }
+    
+    .illustration-panel {
+        padding: 2rem;
+        min-height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        margin: 1rem;
+        border-radius: 16px;
+    }
+    
+    .form-panel {
+        padding: 1.5rem;
+    }
+    
+    .welcome-title h2 {
+        font-size: 2rem;
+    }
+    
+    .browser-window {
+        width: 16rem;
+        height: 12rem;
+    }
+    
+    .characters {
+        bottom: 1rem;
+        left: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-panel {
+        padding: 1rem;
+    }
+    
+    .welcome-title h2 {
+        font-size: 1.75rem;
+    }
+    
+    .browser-window {
+        width: 14rem;
+        height: 10rem;
+        padding: 1rem;
+    }
+    
+    .abstract-icons {
+        top: 1rem;
+        left: 1rem;
+    }
+    
+    .characters {
+        bottom: 0.5rem;
+        left: 0.5rem;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-panel,
+.illustration-panel {
+    animation: fadeIn 0.8s ease-out;
+}
+
+.illustration-panel {
+    animation-delay: 0.2s;
+}
+
+/* Hover Effects */
+.form-input:hover {
+    border-color: #cbd5e1;
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+}
+
+/* Focus States */
+.form-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Loading States */
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+} 

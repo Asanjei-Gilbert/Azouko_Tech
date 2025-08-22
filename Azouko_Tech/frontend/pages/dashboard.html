@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azouko Tech - User Dashboard</title>
+    <meta name="description" content="Manage your Azouko Tech account, view orders, and support our vision for Cameroonian technology innovation.">
+    <meta name="keywords" content="Azouko Tech, dashboard, orders, Cameroon, technology, drones, Arduino">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/dashboard-styles.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-purple-50 to-blue-100 min-h-screen">
+    
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="fixed inset-0 bg-white z-50 flex items-center justify-center">
+        <div class="text-center">
+            <div class="w-16 h-16 border-4 border-[#16d1db] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <h2 class="text-2xl font-bold text-gray-800">Azouko Tech</h2>
+            <p class="text-gray-600 mt-2">Loading your dashboard...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-[#16d1db] to-[#667EEA] rounded-lg flex items-center justify-center">
+                        <i class="fas fa-rocket text-white text-xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-800">Azouko Tech</h1>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="../index.html" class="text-gray-600 hover:text-[#16d1db] transition-colors">
+                        <span class="en-text">Home</span>
+                        <span class="fr-text hidden">Accueil</span>
+                    </a>
+                    <a href="about.html" class="text-gray-600 hover:text-[#16d1db] transition-colors">
+                        <span class="en-text">About</span>
+                        <span class="fr-text hidden">À propos</span>
+                    </a>
+                    <a href="products.html" class="text-gray-600 hover:text-[#16d1db] transition-colors">
+                        <span class="en-text">Products</span>
+                        <span class="fr-text hidden">Produits</span>
+                    </a>
+                    <a href="../index.html#contact" class="text-gray-600 hover:text-[#16d1db] transition-colors">
+                        <span class="en-text">Contact</span>
+                        <span class="fr-text hidden">Contact</span>
+                    </a>
+                </nav>
+
+                <!-- User Menu & Language Toggle -->
+                <div class="flex items-center space-x-4">
+                    <!-- Language Toggle -->
+                    <button id="languageToggle" class="bg-gray-200 text-gray-700 px-3 py-2 rounded-lg font-medium hover:bg-gray-300 transition-colors">
+                        FR
+                    </button>
+                    
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button id="userMenuBtn" class="flex items-center space-x-2 bg-white border border-gray-300 rounded-lg px-4 py-2 hover:border-[#16d1db] transition-colors">
+                            <div class="w-8 h-8 bg-gradient-to-r from-[#16d1db] to-[#667EEA] rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-700 font-medium">
+                                <span class="en-text">John Doe</span>
+                                <span class="fr-text hidden">John Doe</span>
+                            </span>
+                            <i class="fas fa-chevron-down text-gray-500 text-xs"></i>
+                        </button>
+                        
+                        <!-- Dropdown Menu -->
+                        <div id="userDropdown" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 hidden">
+                            <div class="py-2">
+                                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 transition-colors">
+                                    <i class="fas fa-cog mr-2"></i>
+                                    <span class="en-text">Settings</span>
+                                    <span class="fr-text hidden">Paramètres</span>
+                                </a>
+                                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 transition-colors">
+                                    <i class="fas fa-user-edit mr-2"></i>
+                                    <span class="en-text">Edit Profile</span>
+                                    <span class="fr-text hidden">Modifier le profil</span>
+                                </a>
+                                <hr class="my-2">
+                                <a href="auth.html" class="block px-4 py-2 text-red-600 hover:bg-red-50 transition-colors">
+                                    <i class="fas fa-sign-out-alt mr-2"></i>
+                                    <span class="en-text">Logout</span>
+                                    <span class="fr-text hidden">Déconnexion</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Welcome Section -->
+        <div class="mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">
+                <span class="en-text">Welcome back, John!</span>
+                <span class="fr-text hidden">Bon retour, John !</span>
+            </h1>
+            <p class="text-gray-600 text-lg">
+                <span class="en-text">Manage your orders, support our vision, and stay updated with the latest from Azouko Tech.</span>
+                <span class="fr-text hidden">Gérez vos commandes, soutenez notre vision et restez informé des dernières nouvelles d'Azouko Tech.</span>
+            </p>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Column - Notifications & Quick Actions -->
+            <div class="lg:col-span-1 space-y-6">
+                
+                <!-- Notifications Section -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-gray-800">
+                            <span class="en-text">Notifications</span>
+                            <span class="fr-text hidden">Notifications</span>
+                        </h3>
+                        <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full">3</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3 p-3 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                            <i class="fas fa-info-circle text-blue-500 mt-1"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-800">
+                                    <span class="en-text">New drone model available!</span>
+                                    <span class="fr-text hidden">Nouveau modèle de drone disponible !</span>
+                                </p>
+                                <p class="text-xs text-gray-600 mt-1">
+                                    <span class="en-text">Check out our latest Azouko Drone Pro X2</span>
+                                    <span class="fr-text hidden">Découvrez notre dernier Azouko Drone Pro X2</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3 p-3 bg-green-50 rounded-lg border-l-4 border-green-500">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-800">
+                                    <span class="en-text">Order #1234 shipped!</span>
+                                    <span class="fr-text hidden">Commande #1234 expédiée !</span>
+                                </p>
+                                <p class="text-xs text-gray-600 mt-1">
+                                    <span class="en-text">Your Arduino kit is on its way</span>
+                                    <span class="fr-text hidden">Votre kit Arduino est en route</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3 p-3 bg-yellow-50 rounded-lg border-l-4 border-yellow-500">
+                            <i class="fas fa-exclamation-triangle text-yellow-500 mt-1"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-800">
+                                    <span class="en-text">Payment reminder</span>
+                                    <span class="fr-text hidden">Rappel de paiement</span>
+                                </p>
+                                <p class="text-xs text-gray-600 mt-1">
+                                    <span class="en-text">Complete your order payment</span>
+                                    <span class="fr-text hidden">Complétez le paiement de votre commande</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 text-[#16d1db] hover:text-[#667EEA] text-sm font-medium transition-colors">
+                        <span class="en-text">View all notifications</span>
+                        <span class="fr-text hidden">Voir toutes les notifications</span>
+                    </button>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                        <span class="en-text">Quick Actions</span>
+                        <span class="fr-text hidden">Actions rapides</span>
+                    </h3>
+                    
+                    <div class="space-y-3">
+                        <button class="w-full flex items-center justify-between p-3 bg-gradient-to-r from-[#16d1db] to-[#667EEA] text-white rounded-lg hover:from-[#667EEA] hover:to-[#16d1db] transition-all duration-300 transform hover:scale-105">
+                            <span class="font-medium">
+                                <span class="en-text">Place New Order</span>
+                                <span class="fr-text hidden">Passer une nouvelle commande</span>
+                            </span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        
+                        <button class="w-full flex items-center justify-between p-3 bg-white border-2 border-[#16d1db] text-[#16d1db] rounded-lg hover:bg-[#16d1db] hover:text-white transition-all duration-300">
+                            <span class="font-medium">
+                                <span class="en-text">Support Our Vision</span>
+                                <span class="fr-text hidden">Soutenir notre vision</span>
+                            </span>
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        
+                        <button class="w-full flex items-center justify-between p-3 bg-white border-2 border-gray-300 text-gray-700 rounded-lg hover:border-[#16d1db] hover:text-[#16d1db] transition-all duration-300">
+                            <span class="font-medium">
+                                <span class="en-text">Contact Support</span>
+                                <span class="fr-text hidden">Contacter le support</span>
+                            </span>
+                            <i class="fas fa-headset"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Orders & Support -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- My Orders Section -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-semibold text-gray-800">
+                            <span class="en-text">My Orders</span>
+                            <span class="fr-text hidden">Mes commandes</span>
+                        </h3>
+                        <button class="text-[#16d1db] hover:text-[#667EEA] font-medium transition-colors">
+                            <span class="en-text">View All</span>
+                            <span class="fr-text hidden">Voir tout</span>
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- Order Item 1 -->
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-[#16d1db] transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-[#16d1db] to-[#667EEA] rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-drone text-white text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Azouko Drone Pro X1</h4>
+                                        <p class="text-sm text-gray-600">Order #1234</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="inline-block px-3 py-1 bg-green-100 text-green-800 text-xs font-medium rounded-full">
+                                        <span class="en-text">Shipped</span>
+                                        <span class="fr-text hidden">Expédié</span>
+                                    </span>
+                                    <p class="text-sm text-gray-600 mt-1">$299.99</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Order Item 2 -->
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-[#16d1db] transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-[#16d1db] to-[#667EEA] rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-microchip text-white text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Arduino Starter Kit</h4>
+                                        <p class="text-sm text-gray-600">Order #1235</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="inline-block px-3 py-1 bg-yellow-100 text-yellow-800 text-xs font-medium rounded-full">
+                                        <span class="en-text">Processing</span>
+                                        <span class="fr-text hidden">En cours</span>
+                                    </span>
+                                    <p class="text-sm text-gray-600 mt-1">$89.99</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Order Item 3 -->
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-[#16d1db] transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-[#16d1db] to-[#667EEA] rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-laptop text-white text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Web Development Package</h4>
+                                        <p class="text-sm text-gray-600">Order #1236</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-full">
+                                        <span class="en-text">Completed</span>
+                                        <span class="fr-text hidden">Terminé</span>
+                                    </span>
+                                    <p class="text-sm text-gray-600 mt-1">$499.99</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support Our Vision Section -->
+                <div class="bg-gradient-to-r from-[#16d1db] to-[#667EEA] rounded-2xl shadow-lg p-8 text-white">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-rocket text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">
+                            <span class="en-text">Support Our Vision</span>
+                            <span class="fr-text hidden">Soutenez notre vision</span>
+                        </h3>
+                        <p class="text-white/90 max-w-2xl mx-auto">
+                            <span class="en-text">Help us build the future of Cameroonian technology. Your support brings us closer to producing airplanes made in Cameroon.</span>
+                            <span class="fr-text hidden">Aidez-nous à construire l'avenir de la technologie camerounaise. Votre soutien nous rapproche de la production d'avions fabriqués au Cameroun.</span>
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-users text-white text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">
+                                <span class="en-text">Community</span>
+                                <span class="fr-text hidden">Communauté</span>
+                            </h4>
+                            <p class="text-sm text-white/80">
+                                <span class="en-text">Join our growing community</span>
+                                <span class="fr-text hidden">Rejoignez notre communauté grandissante</span>
+                            </p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-lightbulb text-white text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">
+                                <span class="en-text">Innovation</span>
+                                <span class="fr-text hidden">Innovation</span>
+                            </h4>
+                            <p class="text-sm text-white/80">
+                                <span class="en-text">Drive technological advancement</span>
+                                <span class="fr-text hidden">Propulser l'avancement technologique</span>
+                            </p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-flag text-white text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">
+                                <span class="en-text">National Pride</span>
+                                <span class="fr-text hidden">Fierté nationale</span>
+                            </h4>
+                            <p class="text-sm text-white/80">
+                                <span class="en-text">Made in Cameroon</span>
+                                <span class="fr-text hidden">Fabriqué au Cameroun</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button class="bg-white text-[#16d1db] px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors transform hover:scale-105">
+                            <i class="fas fa-heart mr-2"></i>
+                            <span class="en-text">Support Now</span>
+                            <span class="fr-text hidden">Soutenir maintenant</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-[#16d1db] text-white rounded-full shadow-lg hover:bg-[#667EEA] transition-all duration-300 transform hover:scale-110 opacity-0 invisible">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="../js/dashboard.js"></script>
+</body>
+</html> 

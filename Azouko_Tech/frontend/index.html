@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Azouko Tech - Leading Cameroonian technology company specializing in drones, Arduino kits, computers, and web development. Innovation made in Cameroon.">
+    <meta name="keywords" content="drones Cameroon, tech company Cameroon, web development Cameroon, Arduino kits Cameroon, computers Cameroon, innovation made in Cameroon, African tech solutions">
+    <meta name="author" content="Azouko Tech">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://azoukotech.com/">
+    <meta property="og:title" content="Azouko Tech - Innovation Made in Cameroon">
+    <meta property="og:description" content="Leading Cameroonian technology company specializing in drones, Arduino kits, computers, and web development.">
+    <meta property="og:image" content="https://azoukotech.com/assets/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://azoukotech.com/">
+    <meta property="twitter:title" content="Azouko Tech - Innovation Made in Cameroon">
+    <meta property="twitter:description" content="Leading Cameroonian technology company specializing in drones, Arduino kits, computers, and web development.">
+    <meta property="twitter:image" content="https://azoukotech.com/assets/twitter-image.jpg">
+
+    <!-- Schema Markup -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Azouko Tech",
+        "description": "Leading Cameroonian technology company specializing in drones, Arduino kits, computers, and web development",
+        "url": "https://azoukotech.com",
+        "telephone": "+237687853410",
+        "email": "azoukotech@gmail.com",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "CM"
+        },
+        "sameAs": [
+            "https://facebook.com/azoukotech",
+            "https://twitter.com/azoukotech"
+        ]
+    }
+    </script>
+
+    <title>Azouko Tech - Innovation Made in Cameroon</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body class="bg-[#dce6e6] text-[#111212] font-sans overflow-x-hidden">
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="fixed inset-0 bg-white z-[9999] flex items-center justify-center">
+        <div class="text-center">
+            <div class="w-20 h-20 bg-[#16d1db] rounded-lg flex items-center justify-center mb-4 mx-auto">
+                <i class="fas fa-rocket text-white text-3xl"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-[#111212] mb-2">Azouko Tech</h2>
+            <p class="text-gray-600">Loading Innovation...</p>
+            <div class="mt-4 w-32 h-1 bg-gray-200 rounded-full mx-auto">
+                <div id="loadingBar" class="h-full bg-[#16d1db] rounded-full w-0"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-200">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Left Side - Logo and Language Toggle -->
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-[#16d1db] rounded-lg flex items-center justify-center mr-3">
+                        <i class="fas fa-rocket text-white text-xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-[#111212]">
+                        <span class="en-text">Azouko Tech</span>
+                        <span class="fr-text hidden">Azouko Tech</span>
+                    </h1>
+                </div>
+                <button id="languageToggle" class="bg-[#111212] text-white px-4 py-2 rounded-lg font-semibold hover:bg-opacity-80 transition-all duration-300">
+                    <span class="en-text">EN</span>
+                    <span class="fr-text hidden">FR</span>
+                </button>
+            </div>
+
+            <!-- Center Navigation -->
+            <div class="hidden md:flex space-x-8">
+                <a href="pages/about.html" class="nav-link">
+                    <span class="en-text">About Us</span>
+                    <span class="fr-text hidden">À Propos</span>
+                </a>
+                <a href="pages/products.html" class="nav-link">
+                    <span class="en-text">Products</span>
+                    <span class="fr-text hidden">Produits</span>
+                </a>
+                <a href="#contact" class="nav-link">
+                    <span class="en-text">Contact</span>
+                    <span class="fr-text hidden">Contact</span>
+                </a>
+                <a href="pages/case-study.html" class="nav-link">
+                    <span class="en-text">Invest</span>
+                    <span class="fr-text hidden">Investir</span>
+                </a>
+            </div>
+
+            <!-- Right Side - Get Started Button and Mobile Menu -->
+            <div class="flex items-center space-x-4">
+                <a href="pages/auth.html" class="cta-button text-sm px-4 py-2">
+                    <span class="en-text">Login</span>
+                    <span class="fr-text hidden">Connexion</span>
+                </a>
+                <button id="mobileMenuBtn" class="md:hidden text-[#111212] text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Navigation -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t border-gray-200">
+            <div class="container mx-auto px-4 py-4 space-y-4">
+                <a href="pages/about.html" class="block py-2 text-[#111212] hover:text-[#16d1db] transition-colors">
+                    <span class="en-text">About Us</span>
+                    <span class="fr-text hidden">À Propos</span>
+                </a>
+                <a href="pages/products.html" class="block py-2 text-[#111212] hover:text-[#16d1db] transition-colors">
+                    <span class="en-text">Products</span>
+                    <span class="fr-text hidden">Produits</span>
+                </a>
+                <a href="pages/case-study.html" class="block py-2 text-[#111212] hover:text-[#16d1db] transition-colors">
+                    <span class="en-text">Invest</span>
+                    <span class="fr-text hidden">Investir</span>
+                </a>
+                <a href="#contact" class="block py-2 text-[#111212] hover:text-[#16d1db] transition-colors">
+                    <span class="en-text">Contact</span>
+                    <span class="fr-text hidden">Contact</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Animated Background -->
+        <div id="heroBackground" class="absolute inset-0 z-0">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+            <div id="particles" class="absolute inset-0"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                <span class="en-text">Innovation Made in</span>
+                <span class="fr-text hidden">Innovation Fabriquée au</span>
+                <span class="text-[#16d1db] block">
+                    <span class="en-text">Cameroon</span>
+                    <span class="fr-text hidden">Cameroun</span>
+                </span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto text-gray-700">
+                <span class="en-text">Leading Cameroonian technology company specializing in drones, Arduino kits, computers, and web development. Our vision goes beyond just selling drones; we're committed to producing airplanes made in Cameroon in the long run.</span>
+                <span class="fr-text hidden">Entreprise technologique camerounaise leader spécialisée dans les drones, kits Arduino, ordinateurs et développement web. Notre vision va au-delà de la simple vente de drones; nous nous engageons à produire des avions fabriqués au Cameroun à long terme.</span>
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="pages/products.html" class="cta-button">
+                    <span class="en-text">Place Order</span>
+                    <span class="fr-text hidden">Passer Commande</span>
+                </a>
+                <a href="pages/about.html" class="secondary-button">
+                    <span class="en-text">Learn More</span>
+                    <span class="fr-text hidden">En Savoir Plus</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-[#16d1db] text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    <span class="en-text">Our Products & Services</span>
+                    <span class="fr-text hidden">Nos Produits & Services</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    <span class="en-text">Discover our comprehensive range of technology solutions designed to empower innovation and drive progress.</span>
+                    <span class="fr-text hidden">Découvrez notre gamme complète de solutions technologiques conçues pour autonomiser l'innovation et stimuler le progrès.</span>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Arduino Kits -->
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">
+                        <span class="en-text">Arduino Kits</span>
+                        <span class="fr-text hidden">Kits Arduino</span>
+                    </h3>
+                    <p class="text-gray-600 mb-6">
+                        <span class="en-text">Complete Arduino development kits for learning and prototyping innovative projects.</span>
+                        <span class="fr-text hidden">Kits de développement Arduino complets pour l'apprentissage et le prototypage de projets innovants.</span>
+                    </p>
+                    <a href="pages/products.html" class="product-cta">
+                        <span class="en-text">Learn More</span>
+                        <span class="fr-text hidden">En Savoir Plus</span>
+                    </a>
+                </div>
+
+                <!-- Computers -->
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">
+                        <span class="en-text">Computers</span>
+                        <span class="fr-text hidden">Ordinateurs</span>
+                    </h3>
+                    <p class="text-gray-600 mb-6">
+                        <span class="en-text">High-performance computers and laptops for professional and personal use.</span>
+                        <span class="fr-text hidden">Ordinateurs et ordinateurs portables haute performance pour usage professionnel et personnel.</span>
+                    </p>
+                    <a href="pages/products.html" class="product-cta">
+                        <span class="en-text">Learn More</span>
+                        <span class="fr-text hidden">En Savoir Plus</span>
+                    </a>
+                </div>
+
+                <!-- Drones -->
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-drone"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">
+                        <span class="en-text">Drones</span>
+                        <span class="fr-text hidden">Drones</span>
+                    </h3>
+                    <p class="text-gray-600 mb-6">
+                        <span class="en-text">Advanced drone technology for commercial, agricultural, and recreational applications.</span>
+                        <span class="fr-text hidden">Technologie de drone avancée pour applications commerciales, agricoles et récréatives.</span>
+                    </p>
+                    <a href="pages/products.html" class="product-cta">
+                        <span class="en-text">Learn More</span>
+                        <span class="fr-text hidden">En Savoir Plus</span>
+                    </a>
+                </div>
+
+                <!-- Web Development -->
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">
+                        <span class="en-text">Web Development</span>
+                        <span class="fr-text hidden">Développement Web</span>
+                    </h3>
+                    <p class="text-gray-600 mb-6">
+                        <span class="en-text">Custom web development services for businesses and organizations.</span>
+                        <span class="fr-text hidden">Services de développement web personnalisés pour entreprises et organisations.</span>
+                    </p>
+                    <a href="#contact" class="product-cta">
+                        <span class="en-text">Learn More</span>
+                        <span class="fr-text hidden">En Savoir Plus</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 bg-[#dce6e6]">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                        <span class="en-text">About Azouko Tech</span>
+                        <span class="fr-text hidden">À Propos d'Azouko Tech</span>
+                    </h2>
+                    <p class="text-lg text-gray-700 mb-6">
+                        <span class="en-text">Founded with a vision to revolutionize technology in Cameroon, Azouko Tech has been at the forefront of innovation in West Africa. Our journey began with a simple yet ambitious goal: to make cutting-edge technology accessible to Cameroonians while building the foundation for future aerospace manufacturing.</span>
+                        <span class="fr-text hidden">Fondée avec une vision de révolutionner la technologie au Cameroun, Azouko Tech a été à l'avant-garde de l'innovation en Afrique de l'Ouest. Notre voyage a commencé avec un objectif simple mais ambitieux : rendre la technologie de pointe accessible aux Camerounais tout en construisant les fondations de la future fabrication aérospatiale.</span>
+                    </p>
+                    <p class="text-lg text-gray-700 mb-8">
+                        <span class="en-text">Our long-term vision extends far beyond current offerings. We are committed to producing airplanes made in Cameroon, contributing to the nation's technological sovereignty and economic development.</span>
+                        <span class="fr-text hidden">Notre vision à long terme s'étend bien au-delà des offres actuelles. Nous nous engageons à produire des avions fabriqués au Cameroun, contribuant à la souveraineté technologique et au développement économique de la nation.</span>
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="stat-item">
+                            <div class="text-3xl font-bold text-[#16d1db] counter" data-target="500">0</div>
+                            <div class="text-sm text-gray-600">
+                                <span class="en-text">Happy Customers</span>
+                                <span class="fr-text hidden">Clients Satisfaits</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="text-3xl font-bold text-[#16d1db] counter" data-target="50">0</div>
+                            <div class="text-sm text-gray-600">
+                                <span class="en-text">Projects Completed</span>
+                                <span class="fr-text hidden">Projets Terminés</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="text-3xl font-bold text-[#16d1db] counter" data-target="3">0</div>
+                            <div class="text-sm text-gray-600">
+                                <span class="en-text">Years Experience</span>
+                                <span class="fr-text hidden">Années d'Expérience</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-[#16d1db] via-[#00b4d8] to-[#90e0ef] rounded-2xl p-8 transform rotate-3 hover:rotate-0 transition-transform duration-500 shadow-2xl">
+                        <div class="bg-white/90 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                            <h3 class="text-2xl font-bold mb-4 text-[#111212]">
+                                <span class="en-text">Our Vision</span>
+                                <span class="fr-text hidden">Notre Vision</span>
+                            </h3>
+                            <p class="text-gray-700 mb-6">
+                                <span class="en-text">"Our vision goes beyond just selling drones; we're committed to producing airplanes made in Cameroon in the long run."</span>
+                                <span class="fr-text hidden">"Notre vision va au-delà de la simple vente de drones; nous nous engageons à produire des avions fabriqués au Cameroun à long terme."</span>
+                            </p>
+                            <a href="pages/about.html" class="inline-block bg-gradient-to-r from-[#16d1db] to-[#00b4d8] text-white px-6 py-3 rounded-lg font-semibold hover:from-[#00b4d8] hover:to-[#16d1db] transition-all duration-300 transform hover:scale-105 shadow-lg">
+                                <span class="en-text">Learn More</span>
+                                <span class="fr-text hidden">En Savoir Plus</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Invest/Support Section -->
+    <section id="invest" class="py-20 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                <span class="en-text">Support Our Vision</span>
+                <span class="fr-text hidden">Soutenez Notre Vision</span>
+            </h2>
+            <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                <span class="en-text">Join us in building the future of Cameroonian aerospace technology. Your support directly contributes to our mission of producing airplanes made in Cameroon.</span>
+                <span class="fr-text hidden">Rejoignez-nous dans la construction de l'avenir de la technologie aérospatiale camerounaise. Votre soutien contribue directement à notre mission de produire des avions fabriqués au Cameroun.</span>
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">
+                        <span class="en-text">Innovation</span>
+                        <span class="fr-text hidden">Innovation</span>
+                    </h3>
+                    <p class="text-gray-600">
+                        <span class="en-text">Pioneering aerospace technology in Africa</span>
+                        <span class="fr-text hidden">Pionnier de la technologie aérospatiale en Afrique</span>
+                    </p>
+                </div>
+                
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">
+                        <span class="en-text">National Pride</span>
+                        <span class="fr-text hidden">Fierté Nationale</span>
+                    </h3>
+                    <p class="text-gray-600">
+                        <span class="en-text">Building Cameroon's technological sovereignty</span>
+                        <span class="fr-text hidden">Construire la souveraineté technologique du Cameroun</span>
+                    </p>
+                </div>
+                
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">
+                        <span class="en-text">Community</span>
+                        <span class="fr-text hidden">Communauté</span>
+                    </h3>
+                    <p class="text-gray-600">
+                        <span class="en-text">Creating opportunities for local talent</span>
+                        <span class="fr-text hidden">Créer des opportunités pour les talents locaux</span>
+                    </p>
+                </div>
+            </div>
+            
+            <a href="pages/case-study.html" class="cta-button text-lg px-8 py-4">
+                <span class="en-text">Support Our Vision</span>
+                <span class="fr-text hidden">Soutenez Notre Vision</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-[#dce6e6]">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    <span class="en-text">Get In Touch</span>
+                    <span class="fr-text hidden">Contactez-Nous</span>
+                </h2>
+                <p class="text-xl text-gray-600">
+                    <span class="en-text">Ready to start your journey with Azouko Tech?</span>
+                    <span class="fr-text hidden">Prêt à commencer votre voyage avec Azouko Tech ?</span>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Information -->
+                <div class="lg:pr-8">
+                    <h3 class="text-2xl font-bold mb-6">
+                        <span class="en-text">Contact Information</span>
+                        <span class="fr-text hidden">Informations de Contact</span>
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">
+                                    <span class="en-text">Email</span>
+                                    <span class="fr-text hidden">Email</span>
+                                </h4>
+                                <a href="mailto:azoukotech@gmail.com" class="text-[#16d1db] hover:underline">azoukotech@gmail.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">
+                                    <span class="en-text">Phone</span>
+                                    <span class="fr-text hidden">Téléphone</span>
+                                </h4>
+                                <a href="tel:+237687853410" class="text-[#16d1db] hover:underline">(+237) 687 853 410</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-paypal"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">
+                                    <span class="en-text">PayPal Support</span>
+                                    <span class="fr-text hidden">Soutien PayPal</span>
+                                </h4>
+                                <a href="mailto:azoukotech@gmail.com" class="text-[#16d1db] hover:underline">azoukotech@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div>
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="firstName" class="block text-sm font-semibold mb-2">
+                                    <span class="en-text">First Name</span>
+                                    <span class="fr-text hidden">Prénom</span>
+                                </label>
+                                <input type="text" id="firstName" name="firstName" required class="form-input">
+                            </div>
+                            <div>
+                                <label for="lastName" class="block text-sm font-semibold mb-2">
+                                    <span class="en-text">Last Name</span>
+                                    <span class="fr-text hidden">Nom</span>
+                                </label>
+                                <input type="text" id="lastName" name="lastName" required class="form-input">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-sm font-semibold mb-2">
+                                <span class="en-text">Email</span>
+                                <span class="fr-text hidden">Email</span>
+                            </label>
+                            <input type="email" id="email" name="email" required class="form-input">
+                        </div>
+                        
+                        <div>
+                            <label for="subject" class="block text-sm font-semibold mb-2">
+                                <span class="en-text">Subject</span>
+                                <span class="fr-text hidden">Sujet</span>
+                            </label>
+                            <input type="text" id="subject" name="subject" required class="form-input">
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-semibold mb-2">
+                                <span class="en-text">Message</span>
+                                <span class="fr-text hidden">Message</span>
+                            </label>
+                            <textarea id="message" name="message" rows="5" required class="form-textarea"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="cta-button w-full">
+                            <span class="en-text">Send Message</span>
+                            <span class="fr-text hidden">Envoyer le Message</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#111212] text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-[#16d1db] rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-rocket text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">Azouko Tech</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        <span class="en-text">Leading Cameroonian technology company committed to innovation and national development.</span>
+                        <span class="fr-text hidden">Entreprise technologique camerounaise leader engagée dans l'innovation et le développement national.</span>
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">
+                        <span class="en-text">Quick Links</span>
+                        <span class="fr-text hidden">Liens Rapides</span>
+                    </h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="footer-link">
+                            <span class="en-text">About Us</span>
+                            <span class="fr-text hidden">À Propos</span>
+                        </a></li>
+                        <li><a href="#products" class="footer-link">
+                            <span class="en-text">Products</span>
+                            <span class="fr-text hidden">Produits</span>
+                        </a></li>
+                        <li><a href="#contact" class="footer-link">
+                            <span class="en-text">Contact</span>
+                            <span class="fr-text hidden">Contact</span>
+                        </a></li>
+                        <li><a href="#invest" class="footer-link">
+                            <span class="en-text">Invest</span>
+                            <span class="fr-text hidden">Investir</span>
+                        </a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">
+                        <span class="en-text">Contact</span>
+                        <span class="fr-text hidden">Contact</span>
+                    </h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-envelope mr-2"></i>azoukotech@gmail.com</li>
+                        <li><i class="fas fa-phone mr-2"></i>(+237) 687 853 410</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Azouko Tech. 
+                    <span class="en-text">All rights reserved.</span>
+                    <span class="fr-text hidden">Tous droits réservés.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Back to Top Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button id="floatingBackToTop" class="bg-[#16d1db] text-white w-14 h-14 rounded-full shadow-lg hover:bg-opacity-80 transition-all duration-300 flex items-center justify-center">
+            <i class="fas fa-chevron-up text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html> 

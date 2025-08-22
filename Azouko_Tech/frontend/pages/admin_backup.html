@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azouko Tech - Admin Dashboard</title>
+    <meta name="description" content="Admin dashboard for managing Azouko Tech orders, users, and announcements.">
+    <meta name="keywords" content="Azouko Tech, admin, dashboard, orders, users, Cameroon, technology">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/admin-styles.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-purple-50 to-blue-100 min-h-screen">
+    
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="fixed inset-0 bg-white z-50 flex items-center justify-center">
+        <div class="text-center">
+            <div class="w-16 h-16 border-4 border-[#16d1db] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <h2 class="text-2xl font-bold text-gray-800">Azouko Tech</h2>
+            <p class="text-gray-600 mt-2">Loading admin dashboard...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-[#16d1db] to-[#667EEA] rounded-lg flex items-center justify-center">
+                        <i class="fas fa-rocket text-white text-xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-800">Azouko Tech</h1>
+                    <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full font-medium">ADMIN</span>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="../index.html" class="text-gray-600 hover:text-[#16d1db] transition-colors">
+                        <span class="en-text">Home</span>
+                        <span class="fr-text hidden">Accueil</span>
+                    </a>
+                    <a href="about.html" class="text-gray-600 hover:text-[#16d1db] transition-colors">
+                        <span class="en-text">About</span>
+                        <span class="fr-text hidden">À propos</span>
+                    </a>
+                    <a href="products.html" class="text-gray-600 hover:text-[#16d1db] transition-colors">
+                        <span class="en-text">Products</span>
+                        <span class="fr-text hidden">Produits</span>
+                    </a>
+                    <a href="../index.html#contact" class="text-gray-600 hover:text-[#16d1db] transition-colors">
+                        <span class="en-text">Contact</span>
+                        <span class="fr-text hidden">Contact</span>
+                    </a>
+                </nav>
+
+                <!-- Admin Menu & Language Toggle -->
+                <div class="flex items-center space-x-4">
+                    <!-- Language Toggle -->
+                    <button id="languageToggle" class="bg-gray-200 text-gray-700 px-3 py-2 rounded-lg font-medium hover:bg-gray-300 transition-colors">
+                        FR
+                    </button>
+                    
+                    <!-- Admin Menu -->
+                    <div class="relative">
+                        <button id="adminMenuBtn" class="flex items-center space-x-2 bg-gradient-to-r from-[#16d1db] to-[#667EEA] text-white px-4 py-2 rounded-lg hover:from-[#667EEA] hover:to-[#16d1db] transition-all duration-300">
+                            <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user-shield text-white text-sm"></i>
+                            </div>
+                            <span class="font-medium">
+                                <span class="en-text">Admin Panel</span>
+                                <span class="fr-text hidden">Panneau Admin</span>
+                            </span>
+                            <i class="fas fa-chevron-down text-white/80 text-xs"></i>
+                        </button>
+                        
+                        <!-- Dropdown Menu -->
+                        <div id="adminDropdown" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 hidden">
+                            <div class="py-2">
+                                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 transition-colors">
+                                    <i class="fas fa-cog mr-2"></i>
+                                    <span class="en-text">Admin Settings</span>
+                                    <span class="fr-text hidden">Paramètres Admin</span>
+                                </a>
+                                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 transition-colors">
+                                    <i class="fas fa-chart-line mr-2"></i>
+                                    <span class="en-text">Analytics</span>
+                                    <span class="fr-text hidden">Analyses</span>
+                                </a>
+                                <hr class="my-2">
+                                <a href="auth.html" class="block px-4 py-2 text-red-600 hover:bg-red-50 transition-colors">
+                                    <i class="fas fa-sign-out-alt mr-2"></i>
+                                    <span class="en-text">Logout</span>
+                                    <span class="fr-text hidden">Déconnexion</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Welcome Section -->
+        <div class="mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">
+                <span class="en-text">Admin Dashboard</span>
+                <span class="fr-text hidden">Panneau d'Administration</span>
+            </h1>
+            <p class="text-gray-600 text-lg">
+                <span class="en-text">Manage orders, users, and announcements for Azouko Tech.</span>
+                <span class="fr-text hidden">Gérez les commandes, utilisateurs et annonces pour Azouko Tech.</span>
+            </p>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <!-- Total Orders -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">
+                            <span class="en-text">Total Orders</span>
+                            <span class="fr-text hidden">Total Commandes</span>
+                        </p>
+                        <p class="text-3xl font-bold text-gray-800">1,247</p>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-shopping-cart text-blue-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="mt-4 flex items-center text-sm">
+                    <span class="text-green-600 flex items-center">
+                        <i class="fas fa-arrow-up mr-1"></i>
+                        12%
+                    </span>
+                    <span class="text-gray-600 ml-2">
+                        <span class="en-text">from last month</span>
+                        <span class="fr-text hidden">du mois dernier</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Pending Orders -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">
+                            <span class="en-text">Pending Orders</span>
+                            <span class="fr-text hidden">Commandes en Attente</span>
+                        </p>
+                        <p class="text-3xl font-bold text-gray-800">23</p>
+                    </div>
+                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-clock text-yellow-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="mt-4 flex items-center text-sm">
+                    <span class="text-yellow-600 flex items-center">
+                        <i class="fas fa-exclamation-triangle mr-1"></i>
+                        5 urgent
+                    </span>
+                </div>
+            </div>
+
+            <!-- Total Users -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">
+                            <span class="en-text">Total Users</span>
+                            <span class="fr-text hidden">Total Utilisateurs</span>
+                        </p>
+                        <p class="text-3xl font-bold text-gray-800">892</p>
+                    </div>
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-users text-green-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="mt-4 flex items-center text-sm">
+                    <span class="text-green-600 flex items-center">
+                        <i class="fas fa-arrow-up mr-1"></i>
+                        8%
+                    </span>
+                    <span class="text-gray-600 ml-2">
+                        <span class="en-text">new this week</span>
+                        <span class="fr-text hidden">cette semaine</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Revenue -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">
+                            <span class="en-text">Total Revenue</span>
+                            <span class="fr-text hidden">Revenus Totaux</span>
+                        </p>
+                        <p class="text-3xl font-bold text-gray-800">$45.2K</p>
+                    </div>
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-dollar-sign text-purple-600 text-xl"></i>
+                    </div>
+                </div>
+                <div class="mt-4 flex items-center text-sm">
+                    <span class="text-green-600 flex items-center">
+                        <i class="fas fa-arrow-up mr-1"></i>
+                        15%
+                    </span>
+                    <span class="text-gray-600 ml-2">
+                        <span class="en-text">vs last month</span>
+                        <span class="fr-text hidden">vs mois dernier</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Investment Tracking Section -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">
+                    <span class="en-text">Investment & Support Tracking</span>
+                    <span class="fr-text hidden">Suivi des Investissements & Soutien</span>
+                </h2>
+                <button id="addInvestmentBtn" class="bg-gradient-to-r from-[#16d1db] to-[#667EEA] text-white px-6 py-3 rounded-lg hover:from-[#667EEA] hover:to-[#16d1db] transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-plus mr-2"></i>
+                    <span class="en-text">Add Investment</span>
+                    <span class="fr-text hidden">Ajouter un Investissement</span>
+                </button>
+            </div>
+            
+            <!-- Investment Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-4 rounded-xl border border-green-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-green-600">
+                                <span class="en-text">Total Raised</span>
+                                <span class="fr-text hidden">Total Collecté</span>
+                            </p>
+                            <p class="text-2xl font-bold text-green-800">$127,450</p>
+                        </div>
+                        <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-chart-line text-green-600"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-4 rounded-xl border border-blue-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-blue-600">
+                                <span class="en-text">This Month</span>
+                                <span class="fr-text hidden">Ce Mois</span>
+                            </p>
+                            <p class="text-2xl font-bold text-blue-800">$18,750</p>
+                        </div>
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-calendar-alt text-blue-600"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-purple-50 to-violet-50 p-4 rounded-xl border border-purple-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-purple-600">
+                                <span class="en-text">Investors</span>
+                                <span class="fr-text hidden">Investisseurs</span>
+                            </p>
+                            <p class="text-2xl font-bold text-purple-800">156</p>
+                        </div>
+                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-users text-purple-600"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-orange-50 to-amber-50 p-4 rounded-xl border border-orange-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-orange-600">
+                                <span class="en-text">Goal Progress</span>
+                                <span class="fr-text hidden">Progrès Objectif</span>
+                            </p>
+                            <p class="text-2xl font-bold text-orange-800">85%</p>
+                        </div>
+                        <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-target text-orange-600"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="mb-6">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium text-gray-700">
+                        <span class="en-text">Target: $150,000</span>
+                        <span class="fr-text hidden">Objectif: $150,000</span>
+                    </span>
+                    <span class="text-sm font-medium text-gray-700">$127,450 / $150,000</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div class="bg-gradient-to-r from-[#16d1db] to-[#667EEA] h-3 rounded-full transition-all duration-500" style="width: 85%"></div>
+                </div>
+            </div>
+            
+            <!-- Recent Investments Table -->
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead>
+                        <tr>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <span class="en-text">Investor</span>
+                                <span class="fr-text hidden">Investisseur</span>
+                            </th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <span class="en-text">Amount</span>
+                                <span class="fr-text hidden">Montant</span>
+                            </th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <span class="en-text">Type</span>
+                                <span class="fr-text hidden">Type</span>
+                            </th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <span class="en-text">Date</span>
+                                <span class="fr-text hidden">Date</span>
+                            </th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <span class="en-text">Status</span>
+                                <span class="fr-text hidden">Statut</span>
+                            </th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <span class="en-text">Actions</span>
+                                <span class="fr-text hidden">Actions</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr>
+                            <td class="px-4 py-3 text-sm font-medium text-gray-900">TechCorp Inc.</td>
+                            <td class="px-4 py-3 text-sm text-gray-700">$25,000</td>
+                            <td class="px-4 py-3 text-sm text-gray-700">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                    <span class="en-text">Investment</span>
+                                    <span class="fr-text hidden">Investissement</span>
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 text-sm text-gray-700">2024-01-15</td>
+                            <td class="px-4 py-3 text-sm text-gray-700">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                    <span class="en-text">Confirmed</span>
+                                    <span class="fr-text hidden">Confirmé</span>
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 text-sm text-gray-700">
+                                <button class="text-blue-600 hover:text-blue-800 mr-2" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="text-green-600 hover:text-green-800 mr-2" title="Send Receipt">
+                                    <i class="fas fa-receipt"></i>
+                                </button>
+                                <button class="text-gray-600 hover:text-gray-800" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-3 text-sm font-medium text-gray-900">Sarah M.</td>
+                            <td class="px-4 py-3 text-sm text-gray-700">$500</td>
+                            <td class="px-4 py-3 text-sm text-gray-700">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                                    <span class="en-text">Donation</span>
+                                    <span class="fr-text hidden">Don</span>
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 text-sm text-gray-700">2024-01-14</td>
+                            <td class="px-4 py-3 text-sm text-gray-700">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                    <span class="en-text">Confirmed</span>
+                                    <span class="fr-text hidden">Confirmé</span>
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 text-sm text-gray-700">
+                                <button class="text-blue-600 hover:text-blue-800 mr-2" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="text-green-600 hover:text-green-800 mr-2" title="Send Receipt">
+                                    <i class="fas fa-receipt"></i>
+                                </button>
+                                <button class="text-gray-600 hover:text-gray-800" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-3 text-sm font-medium text-gray-900">Innovation Fund</td>
+                            <td class="px-4 py-3 text-sm text-gray-700">$50,000</td>
+                            <td class="px-4 py-3 text-sm text-gray-700">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                    <span class="en-text">Investment</span>
+                                    <span class="fr-text hidden">Investissement</span>
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 text-sm text-gray-700">2024-01-10</td>
+                            <td class="px-4 py-3 text-sm text-gray-700">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                    <span class="en-text">Pending</span>
+                                    <span class="fr-text hidden">En attente</span>
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 text-sm text-gray-700">
+                                <button class="text-blue-600 hover:text-blue-800 mr-2" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="text-green-600 hover:text-green-800 mr-2" title="Approve">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                                <button class="text-red-600 hover:text-red-800" title="Reject">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Column - Quick Actions & Announcements -->
+            <div class="lg:col-span-1 space-y-6">
+                
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                        <span class="en-text">Quick Actions</span>
+                        <span class="fr-text hidden">Actions Rapides</span>
+                    </h3>
+                    
+                    <div class="space-y-3">
+                        <button class="w-full flex items-center justify-between p-3 bg-gradient-to-r from-[#16d1db] to-[#667EEA] text-white rounded-lg hover:from-[#667EEA] hover:to-[#16d1db] transition-all duration-300 transform hover:scale-105">
+                            <span class="font-medium">
+                                <span class="en-text">Create Announcement</span>
+                                <span class="fr-text hidden">Créer une Annonce</span>
+                            </span>
+                            <i class="fas fa-bullhorn"></i>
+                        </button>
+                        
+                        <button class="w-full flex items-center justify-center p-3 bg-white border-2 border-[#16d1db] text-[#16d1db] rounded-lg hover:bg-[#16d1db] hover:text-white transition-all duration-300">
+                            <span class="font-medium">
+                                <span class="en-text">Add New Product</span>
+                                <span class="fr-text hidden">Ajouter un Produit</span>
+                            </span>
+                        </button>
+                        
+                        <button class="w-full flex items-center justify-center p-3 bg-white border-2 border-gray-300 text-gray-700 rounded-lg hover:border-[#16d1db] hover:text-[#16d1db] transition-all duration-300">
+                            <span class="font-medium">
+                                <span class="en-text">Generate Report</span>
+                                <span class="fr-text hidden">Générer un Rapport</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Announcements -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-gray-800">
+                            <span class="en-text">Recent Announcements</span>
+                            <span class="fr-text hidden">Annonces Récentes</span>
+                        </h3>
+                        <button class="text-[#16d1db] hover:text-[#667EEA] font-medium transition-colors">
+                            <span class="en-text">View All</span>
+                            <span class="fr-text hidden">Voir Tout</span>
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="p-3 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                            <p class="text-sm font-medium text-gray-800">
+                                <span class="en-text">New drone model available!</span>
+                                <span class="fr-text hidden">Nouveau modèle de drone disponible !</span>
+                            </p>
+                            <p class="text-xs text-gray-600 mt-1">2 hours ago</p>
+                        </div>
+                        
+                        <div class="p-3 bg-green-50 rounded-lg border-l-4 border-green-500">
+                            <p class="text-sm font-medium text-gray-800">
+                                <span class="en-text">System maintenance completed</span>
+                                <span class="fr-text hidden">Maintenance du système terminée</span>
+                            </p>
+                            <p class="text-xs text-gray-600 mt-1">1 day ago</p>
+                        </div>
+                        
+                        <div class="p-3 bg-yellow-50 rounded-lg border-l-4 border-yellow-500">
+                            <p class="text-sm font-medium text-gray-800">
+                                <span class="en-text">Payment system update</span>
+                                <span class="fr-text hidden">Mise à jour du système de paiement</span>
+                            </p>
+                            <p class="text-xs text-gray-600 mt-1">3 days ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Orders & Users -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Orders Management -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-gray-800">
+                            <span class="en-text">Orders Management</span>
+                            <span class="fr-text hidden">Gestion des Commandes</span>
+                        </h3>
+                        <button class="text-[#16d1db] hover:text-[#667EEA] font-medium transition-colors">
+                            <span class="en-text">View All Orders</span>
+                            <span class="fr-text hidden">Voir Toutes les Commandes</span>
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead>
+                                <tr>
+                                    <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        <span class="en-text">Order ID</span>
+                                        <span class="fr-text hidden">ID Commande</span>
+                                    </th>
+                                    <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        <span class="en-text">Customer</span>
+                                        <span class="fr-text hidden">Client</span>
+                                    </th>
+                                    <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        <span class="en-text">Product</span>
+                                        <span class="fr-text hidden">Produit</span>
+                                    </th>
+                                    <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        <span class="en-text">Status</span>
+                                        <span class="fr-text hidden">Statut</span>
+                                    </th>
+                                    <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        <span class="en-text">Actions</span>
+                                        <span class="fr-text hidden">Actions</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr>
+                                    <td class="px-4 py-2 font-mono text-sm text-gray-700">#1023</td>
+                                    <td class="px-4 py-2 text-gray-700">Alice N.</td>
+                                    <td class="px-4 py-2 text-gray-700">Drone X1</td>
+                                    <td class="px-4 py-2">
+                                        <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                            <span class="en-text">Pending</span>
+                                            <span class="fr-text hidden">En attente</span>
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-2">
+                                        <button class="text-green-500 hover:text-green-700 mr-2" title="Approve">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                        <button class="text-red-500 hover:text-red-700" title="Reject">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-2 font-mono text-sm text-gray-700">#1022</td>
+                                    <td class="px-4 py-2 text-gray-700">Jean P.</td>
+                                    <td class="px-4 py-2 text-gray-700">Arduino Kit</td>
+                                    <td class="px-4 py-2">
+                                        <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                                            <span class="en-text">Completed</span>
+                                            <span class="fr-text hidden">Terminé</span>
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-2">
+                                        <button class="text-gray-400 cursor-not-allowed" title="No actions available" disabled>
+                                            <i class="fas fa-ban"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-2 font-mono text-sm text-gray-700">#1021</td>
+                                    <td class="px-4 py-2 text-gray-700">Fatima S.</td>
+                                    <td class="px-4 py-2 text-gray-700">Drone X1</td>
+                                    <td class="px-4 py-2">
+                                        <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">
+                                            <span class="en-text">Rejected</span>
+                                            <span class="fr-text hidden">Rejeté</span>
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-2">
+                                        <button class="text-gray-400 cursor-not-allowed" title="No actions available" disabled>
+                                            <i class="fas fa-ban"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Announcements Section -->
+                <div class="mt-10 bg-white/80 rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-800 flex items-center">
+                            <i class="fas fa-bullhorn text-[#16d1db] mr-2"></i>
+                            <span class="en-text">Admin Announcements</span>
+                            <span class="fr-text hidden">Annonces Admin</span>
+                        </h3>
+                        <button id="addAnnouncementBtn" class="bg-[#16d1db] hover:bg-[#0ea5e9] text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                            <span class="en-text">Add Announcement</span>
+                            <span class="fr-text hidden">Ajouter une annonce</span>
+                        </button>
+                    </div>
+                    <ul id="announcementList" class="space-y-4">
+                        <li class="bg-blue-50 border-l-4 border-[#16d1db] p-4 rounded flex justify-between items-start">
+                            <div>
+                                <p class="font-medium text-gray-800 en-text">System maintenance scheduled for June 15th, 10:00 PM - 12:00 AM.</p>
+                                <p class="font-medium text-gray-800 fr-text hidden">Maintenance du système prévue le 15 juin, de 22h00 à 00h00.</p>
+                                <span class="text-xs text-gray-500">2024-06-10</span>
+                            </div>
+                            <button class="text-red-500 hover:text-red-700 ml-4" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </li>
+                        <li class="bg-blue-50 border-l-4 border-[#16d1db] p-4 rounded flex justify-between items-start">
+                            <div>
+                                <p class="font-medium text-gray-800 en-text">Welcome to the new admin dashboard!</p>
+                                <p class="font-medium text-gray-800 fr-text hidden">Bienvenue sur le nouveau tableau de bord admin !</p>
+                                <span class="text-xs text-gray-500">2024-06-01</span>
+                            </div>
+                            <button class="text-red-500 hover:text-red-700 ml-4" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </li>
+                    </ul>
+                    <!-- Add Announcement Modal (hidden by default) -->
+                    <div id="announcementModal" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 hidden">
+                        <div class="bg-white rounded-lg shadow-lg p-6 w-full max-w-md">
+                            <h4 class="text-lg font-bold mb-4 en-text">Add New Announcement</h4>
+                            <h4 class="text-lg font-bold mb-4 fr-text hidden">Ajouter une nouvelle annonce</h4>
+                            <form id="announcementForm">
+                                <div class="mb-3">
+                                    <label class="block text-gray-700 font-medium mb-1 en-text" for="announcementText">Announcement (EN)</label>
+                                    <label class="block text-gray-700 font-medium mb-1 fr-text hidden" for="announcementTextFr">Annonce (FR)</label>
+                                    <textarea id="announcementText" class="w-full border rounded px-3 py-2" rows="2" required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="block text-gray-700 font-medium mb-1 en-text" for="announcementTextFr">Announcement (FR)</label>
+                                    <label class="block text-gray-700 font-medium mb-1 fr-text hidden" for="announcementText">Annonce (EN)</label>
+                                    <textarea id="announcementTextFr" class="w-full border rounded px-3 py-2" rows="2" required></textarea>
+                                </div>
+                                <div class="flex justify-end space-x-2 mt-4">
+                                    <button type="button" id="cancelAnnouncementBtn" class="px-4 py-2 rounded bg-gray-200 text-gray-700 hover:bg-gray-300 en-text">Cancel</button>
+                                    <button type="button" id="cancelAnnouncementBtnFr" class="px-4 py-2 rounded bg-gray-200 text-gray-700 hover:bg-gray-300 fr-text hidden">Annuler</button>
+                                    <button type="submit" class="px-4 py-2 rounded bg-[#16d1db] text-white hover:bg-[#0ea5e9] en-text">Add</button>
+                                    <button type="submit" class="px-4 py-2 rounded bg-[#16d1db] text-white hover:bg-[#0ea5e9] fr-text hidden">Ajouter</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <script>
+                // Modal logic
+                const addAnnouncementBtn = document.getElementById('addAnnouncementBtn');
+                const announcementModal = document.getElementById('announcementModal');
+                const cancelAnnouncementBtn = document.getElementById('cancelAnnouncementBtn');
+                const cancelAnnouncementBtnFr = document.getElementById('cancelAnnouncementBtnFr');
+                const announcementForm = document.getElementById('announcementForm');
+                const announcementList = document.getElementById('announcementList');
+
+                addAnnouncementBtn.addEventListener('click', () => {
+                    announcementModal.classList.remove('hidden');
+                });
+                cancelAnnouncementBtn.addEventListener('click', () => {
+                    announcementModal.classList.add('hidden');
+                });
+                cancelAnnouncementBtnFr.addEventListener('click', () => {
+                    announcementModal.classList.add('hidden');
+                });
+
+                announcementForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const enText = document.getElementById('announcementText').value.trim();
+                    const frText = document.getElementById('announcementTextFr').value.trim();
+                    if (!enText || !frText) return;
+
+                    const today = new Date().toISOString().slice(0, 10);
+                    const li = document.createElement('li');
+                    li.className = "bg-blue-50 border-l-4 border-[#16d1db] p-4 rounded flex justify-between items-start";
+                    li.innerHTML = `
+                        <div>
+                            <p class="font-medium text-gray-800 en-text">${enText}</p>
+                            <p class="font-medium text-gray-800 fr-text hidden">${frText}</p>
+                            <span class="text-xs text-gray-500">${today}</span>
+                        </div>
+                        <button class="text-red-500 hover:text-red-700 ml-4" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    `;
+                    // Add delete logic for this new announcement
+                    li.querySelector('button').addEventListener('click', function() {
+                        li.remove();
+                    });
+                    announcementList.prepend(li);
+                    announcementModal.classList.add('hidden');
+                    announcementForm.reset();
+                });
+
+                // Delete logic for static announcements
+                announcementList.querySelectorAll('button[title="Delete"]').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        btn.closest('li').remove();
+                    });
+                });
+                </script>
+                <script>
+                // Hide loading screen when page is fully loaded
+                window.addEventListener('load', function() {
+                    const loadingScreen = document.getElementById('loadingScreen');
+                    if (loadingScreen) {
+                        loadingScreen.classList.add('hidden');
+                    }
+                });
+
+                // Language toggle logic
+                const languageToggle = document.getElementById('languageToggle');
+                if (languageToggle) {
+                    languageToggle.addEventListener('click', function() {
+                        const enTexts = document.querySelectorAll('.en-text');
+                        const frTexts = document.querySelectorAll('.fr-text');
+                        const isEnglish = !languageToggle.classList.contains('fr');
+                        if (isEnglish) {
+                            // Switch to French
+                            enTexts.forEach(el => el.classList.add('hidden'));
+                            frTexts.forEach(el => el.classList.remove('hidden'));
+                            languageToggle.textContent = 'EN';
+                            languageToggle.classList.add('fr');
+                        } else {
+                            // Switch to English
+                            enTexts.forEach(el => el.classList.remove('hidden'));
+                            frTexts.forEach(el => el.classList.add('hidden'));
+                            languageToggle.textContent = 'FR';
+                            languageToggle.classList.remove('fr');
+                        }
+                    });
+                }
+                // Animate header on scroll (GSAP)
+                window.addEventListener('DOMContentLoaded', function() {
+                    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                        gsap.to("header", {
+                            boxShadow: "0 2px 16px 0 rgba(22,209,219,0.08)",
+                            duration: 0.4,
+                            scrollTrigger: {
+                                trigger: "header",
+                                start: "top top",
+                                end: "+=1",
+                                toggleActions: "play none none reverse",
+                                scrub: false
+                            }
+                        });
+                    }
+                });
+                // Allow pressing "L" to toggle language (accessibility shortcut)
+                document.addEventListener('keydown', function(e) {
+                    // Ignore if typing in an input or textarea
+                    if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+                    if (e.key === 'l' || e.key === 'L') {
+                        if (languageToggle) {
+                            languageToggle.click();
+                        }
+                    }
+                });
+                // Admin menu dropdown logic
+                const adminMenuBtn = document.getElementById('adminMenuBtn');
+                const adminDropdown = document.getElementById('adminDropdown');
+                if (adminMenuBtn && adminDropdown) {
+                    adminMenuBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        adminDropdown.classList.toggle('hidden');
+                    });
+                    // Hide dropdown when clicking outside
+                    document.addEventListener('click', function(e) {
+                        if (!adminDropdown.contains(e.target) && !adminMenuBtn.contains(e.target)) {
+                            adminDropdown.classList.add('hidden');
+                        }
+                    });
+                }
+                </script>
+    </main>
+</body>
+</html>

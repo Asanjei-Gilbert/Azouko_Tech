@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azouko Tech - Login</title>
+    <meta name="description" content="Sign in to your Azouko Tech account - Leading Cameroonian technology company specializing in drones, Arduino kits, and web development.">
+    <meta name="keywords" content="Azouko Tech, login, Cameroon, technology, drones, Arduino">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/auth-styles.css">
+    <style>
+        /* Extra responsive tweaks for smaller screens */
+        @media (max-width: 1024px) {
+            .custom-flex-col {
+                flex-direction: column !important;
+            }
+            .custom-w-full {
+                width: 100% !important;
+            }
+            .custom-px-0 {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+        }
+        @media (max-width: 640px) {
+            .custom-p-4 {
+                padding: 1rem !important;
+            }
+            .custom-p-2 {
+                padding: 0.5rem !important;
+            }
+            .custom-text-base {
+                font-size: 1rem !important;
+            }
+            .custom-text-sm {
+                font-size: 0.875rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-blue-100 flex items-center justify-center p-4 sm:p-2">
+
+    <!-- Main Container -->
+    <div class="w-full max-w-6xl bg-white rounded-3xl shadow-2xl overflow-hidden mx-auto">
+        
+        <!-- localStorage Notice -->
+        <div id="localStorageNotice" class="hidden bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm">
+                        <strong>Note:</strong> This page requires a web server to function properly. 
+                        Please access it via <code class="bg-yellow-200 px-1 rounded">http://localhost/Azouko_Tech/frontend/pages/auth.html</code> 
+                        instead of opening the file directly.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Top Navigation -->
+        <div class="flex justify-end p-6 bg-gray-50 sm:p-3">
+            <nav class="flex space-x-6 text-sm text-gray-500">
+                <a href="../index.html" class="hover:text-blue-600 transition-colors">Home</a>
+                <a href="about.html" class="hover:text-blue-600 transition-colors">About</a>
+                <a href="products.html" class="hover:text-blue-600 transition-colors">Services</a>
+                <a href="../index.html#contact" class="hover:text-blue-600 transition-colors">Contact</a>
+            </nav>
+        </div>
+        
+        <!-- Split Layout Container -->
+        <div class="flex min-h-[600px] custom-flex-col md:flex-row flex-col">
+            
+            <!-- Left Panel - Authentication Form -->
+            <div class="w-1/2 custom-w-full bg-gray-50 p-12 sm:p-6 flex flex-col justify-center">
+                
+                <!-- Brand Logo -->
+                <div class="mb-8">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-r from-[#16d1db] to-[#667EEA] rounded-lg flex items-center justify-center">
+                            <i class="fas fa-rocket text-white text-xl"></i>
+                        </div>
+                        <h1 class="text-2xl font-bold text-gray-800">Azouko Tech</h1>
+                    </div>
+                </div>
+                
+                <!-- Welcome Title -->
+                <div class="text-center mb-8">
+                    <h2 class="text-4xl font-bold text-gray-800 uppercase tracking-wide sm:text-2xl">Welcome</h2>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="loginForm" class="space-y-6">
+                    <div class="space-y-4">
+                        <div class="relative">
+                            <input type="text" id="username" name="username" placeholder="Username" class="w-full py-4 px-4 border-b-2 border-gray-300 focus:border-[#667EEA] outline-none transition-colors bg-transparent placeholder-gray-400" required>
+                        </div>
+                        
+                        <div class="relative">
+                            <input type="password" id="password" name="password" placeholder="Password" class="w-full py-4 px-4 pr-12 border-b-2 border-gray-300 focus:border-[#667EEA] outline-none transition-colors bg-transparent placeholder-gray-400" required>
+                            <button type="button" tabindex="-1" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-[#667EEA] focus:outline-none" id="toggleLoginPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <label class="flex items-center space-x-2 text-gray-600">
+                            <input type="checkbox" class="w-4 h-4 text-[#667EEA] border-gray-300 rounded focus:ring-[#667EEA]">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="text-[#667EEA] hover:underline text-sm">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="w-full py-4 bg-[#667EEA] text-white rounded-lg font-semibold text-lg uppercase tracking-wide hover:bg-[#5a6fd8] transition-colors transform hover:scale-105">
+                        Login
+                    </button>
+                    
+                    <div class="text-center">
+                        <span class="text-gray-600">Don't have account?</span>
+                        <button type="button" id="switchToSignUp" class="text-[#667EEA] hover:underline ml-1 font-medium">Sign up</button>
+                    </div>
+                </form>
+
+                <!-- Sign Up Form (Hidden by default) -->
+                <form id="signUpForm" class="space-y-6 hidden">
+                    <div class="space-y-4">
+                        <div class="relative">
+                            <input type="text" name="username" placeholder="Username" class="w-full py-4 px-4 border-b-2 border-gray-300 focus:border-[#667EEA] outline-none transition-colors bg-transparent placeholder-gray-400" required>
+                        </div>
+                        
+                        <div class="relative">
+                            <input type="text" name="fullName" placeholder="Full Name" class="w-full py-4 px-4 border-b-2 border-gray-300 focus:border-[#667EEA] outline-none transition-colors bg-transparent placeholder-gray-400" required>
+                        </div>
+                        
+                        <div class="relative">
+                            <input type="email" name="email" placeholder="Email Address" class="w-full py-4 px-4 border-b-2 border-gray-300 focus:border-[#667EEA] outline-none transition-colors bg-transparent placeholder-gray-400" required>
+                        </div>
+                        
+                        <div class="relative">
+                            <input type="password" name="password" id="signUpPassword" placeholder="Password" class="w-full py-4 px-4 pr-12 border-b-2 border-gray-300 focus:border-[#667EEA] outline-none transition-colors bg-transparent placeholder-gray-400" required>
+                            <button type="button" tabindex="-1" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-[#667EEA] focus:outline-none" id="toggleSignUpPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <!-- Password Strength Meter -->
+                        <div id="passwordStrength" class="h-2 rounded bg-gray-200 overflow-hidden">
+                            <div id="passwordStrengthBar" class="h-2 w-0 bg-red-400 transition-all duration-300"></div>
+                        </div>
+                        <div id="passwordStrengthText" class="text-xs mt-1 text-gray-500"></div>
+                        
+                        <div class="relative">
+                            <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Confirm Password" class="w-full py-4 px-4 pr-12 border-b-2 border-gray-300 focus:border-[#667EEA] outline-none transition-colors bg-transparent placeholder-gray-400" required>
+                            <button type="button" tabindex="-1" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-[#667EEA] focus:outline-none" id="toggleConfirmPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="w-full py-4 bg-[#667EEA] text-white rounded-lg font-semibold text-lg uppercase tracking-wide hover:bg-[#5a6fd8] transition-colors transform hover:scale-105">
+                        Sign Up
+                    </button>
+                    
+                    <div class="text-center">
+                        <span class="text-gray-600">Already have account?</span>
+                        <button type="button" id="switchToSignIn" class="text-[#667EEA] hover:underline ml-1 font-medium">Sign in</button>
+                    </div>
+                </form>
+                
+                <!-- Language Toggle -->
+                <div class="mt-8 text-center">
+                    <button id="languageToggle" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-medium hover:bg-gray-300 transition-colors">
+                        FR
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Right Panel - Illustration Section -->
+            <div class="w-1/2 custom-w-full bg-[#5a6fd8] p-12 sm:p-6 flex items-center justify-center relative overflow-hidden">
+                
+                <!-- Abstract Icons -->
+                <div class="absolute top-8 left-8 flex space-x-4 sm:top-2 sm:left-2">
+                    <div class="w-8 h-8 border-2 border-white/30 rounded-full flex items-center justify-center">
+                        <i class="fas fa-key text-white/50 text-sm"></i>
+                    </div>
+                    <div class="w-8 h-8 border-2 border-white/30 rounded-full flex items-center justify-center">
+                        <i class="fas fa-globe text-white/50 text-sm"></i>
+                    </div>
+                    <div class="w-8 h-8 border-2 border-white/30 rounded-full flex items-center justify-center">
+                        <i class="fas fa-file-alt text-white/50 text-sm"></i>
+                    </div>
+                </div>
+                
+                <!-- Central Browser Window -->
+                <div class="relative z-10">
+                    <div class="w-80 h-64 bg-gray-800 rounded-lg shadow-2xl p-6 sm:w-60 sm:h-48 sm:p-3">
+                        <!-- Lock Icon -->
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 bg-[#667EEA] rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-lock text-white text-2xl"></i>
+                            </div>
+                        </div>
+                        
+                        <!-- Input Fields in Browser -->
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-user text-[#667EEA]"></i>
+                                <div class="flex-1 h-3 bg-gray-600 rounded"></div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-lock text-[#667EEA]"></i>
+                                <div class="flex-1 h-3 bg-gray-600 rounded"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Login Button in Browser -->
+                        <div class="mt-6">
+                            <div class="w-full h-8 bg-[#667EEA] rounded"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Floating Elements -->
+                <div class="absolute bottom-8 right-8 w-12 h-12 border-2 border-white/20 rounded-full sm:bottom-2 sm:right-2 sm:w-8 sm:h-8"></div>
+                <div class="absolute top-1/2 right-4 w-6 h-6 border border-white/30 rounded-full sm:top-1/2 sm:right-1 sm:w-4 sm:h-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white p-8 rounded-lg text-center">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-[#667EEA] mx-auto mb-4"></div>
+            <p class="text-gray-700">Authenticating...</p>
+        </div>
+    </div>
+
+    <!-- Custom Alert Card -->
+    <div id="customAlert" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 hidden">
+        <div class="relative bg-gradient-to-br from-[#16d1db] via-[#667EEA] to-[#5a6fd8] rounded-2xl shadow-2xl px-8 py-7 min-w-[320px] max-w-xs border-2 border-white/10">
+            <div class="absolute -top-8 left-1/2 -translate-x-1/2">
+                <div class="bg-[#22223b] border-4 border-[#16d1db] rounded-full w-16 h-16 flex items-center justify-center shadow-lg">
+                    <i id="customAlertIcon" class="fas fa-exclamation-triangle text-[#16d1db] text-2xl"></i>
+                </div>
+            </div>
+            <div class="mt-10 text-center">
+                <h3 id="customAlertTitle" class="text-xl font-bold text-white tracking-wide mb-2">Alert</h3>
+                <p id="customAlertMessage" class="text-white/90 text-base mb-4"></p>
+                <button id="customAlertClose" class="mt-2 px-6 py-2 bg-[#22223b] text-[#16d1db] font-semibold rounded-lg shadow hover:bg-[#16d1db] hover:text-white transition-all duration-200 uppercase tracking-wider">
+                    OK
+                </button>
+            </div>
+            <div class="absolute right-4 top-4">
+                <button id="customAlertX" class="text-white/60 hover:text-white text-lg">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // DOM Elements
+        const loginForm = document.getElementById('loginForm');
+        const signUpForm = document.getElementById('signUpForm');
+        const switchToSignUp = document.getElementById('switchToSignUp');
+        const switchToSignIn = document.getElementById('switchToSignIn');
+        const languageToggle = document.getElementById('languageToggle');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+
+        // Password toggle elements
+        const toggleLoginPassword = document.getElementById('toggleLoginPassword');
+        const loginPasswordInput = document.getElementById('password');
+        const toggleSignUpPassword = document.getElementById('toggleSignUpPassword');
+        const signUpPasswordInput = document.getElementById('signUpPassword');
+        const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+
+        // Password strength elements
+        const passwordStrength = document.getElementById('passwordStrength');
+        const passwordStrengthBar = document.getElementById('passwordStrengthBar');
+        const passwordStrengthText = document.getElementById('passwordStrengthText');
+
+        // Custom Alert Elements
+        const customAlert = document.getElementById('customAlert');
+        const customAlertTitle = document.getElementById('customAlertTitle');
+        const customAlertMessage = document.getElementById('customAlertMessage');
+        const customAlertClose = document.getElementById('customAlertClose');
+        const customAlertX = document.getElementById('customAlertX');
+        const customAlertIcon = document.getElementById('customAlertIcon');
+
+        // Responsive: adjust split layout on resize
+        function handleResponsiveLayout() {
+            const container = document.querySelector('.min-h-[600px]');
+            if (window.innerWidth < 1024) {
+                container.classList.add('flex-col');
+                container.classList.remove('flex-row');
+            } else {
+                container.classList.remove('flex-col');
+                container.classList.add('flex-row');
+            }
+        }
+        window.addEventListener('resize', handleResponsiveLayout);
+        window.addEventListener('DOMContentLoaded', handleResponsiveLayout);
+
+        // Password show/hide logic
+        function togglePasswordVisibility(input, btn) {
+            if (input.type === "password") {
+                input.type = "text";
+                btn.querySelector('i').classList.remove('fa-eye');
+                btn.querySelector('i').classList.add('fa-eye-slash');
+            } else {
+                input.type = "password";
+                btn.querySelector('i').classList.remove('fa-eye-slash');
+                btn.querySelector('i').classList.add('fa-eye');
+            }
+        }
+        if (toggleLoginPassword && loginPasswordInput) {
+            toggleLoginPassword.addEventListener('click', () => togglePasswordVisibility(loginPasswordInput, toggleLoginPassword));
+        }
+        if (toggleSignUpPassword && signUpPasswordInput) {
+            toggleSignUpPassword.addEventListener('click', () => togglePasswordVisibility(signUpPasswordInput, toggleSignUpPassword));
+        }
+        if (toggleConfirmPassword && confirmPasswordInput) {
+            toggleConfirmPassword.addEventListener('click', () => togglePasswordVisibility(confirmPasswordInput, toggleConfirmPassword));
+        }
+
+        // Password strength logic
+        function getPasswordStrength(password) {
+            let score = 0;
+            if (!password) return {score: 0, label: "Too short", color: "#f87171"};
+            if (password.length >= 8) score++;
+            if (/[A-Z]/.test(password)) score++;
+            if (/[a-z]/.test(password)) score++;
+            if (/[0-9]/.test(password)) score++;
+            if (/[^A-Za-z0-9]/.test(password)) score++;
+            if (password.length >= 12) score++;
+            let label = "Weak", color = "#f87171";
+            if (score <= 2) { label = "Weak"; color = "#f87171"; }
+            else if (score === 3) { label = "Fair"; color = "#fbbf24"; }
+            else if (score === 4) { label = "Good"; color = "#34d399"; }
+            else if (score >= 5) { label = "Strong"; color = "#22d3ee"; }
+            return {score, label, color};
+        }
+        if (signUpPasswordInput) {
+            signUpPasswordInput.addEventListener('input', function() {
+                const val = signUpPasswordInput.value;
+                const {score, label, color} = getPasswordStrength(val);
+                const percent = Math.min((score / 6) * 100, 100);
+                passwordStrengthBar.style.width = percent + "%";
+                passwordStrengthBar.style.backgroundColor = color;
+                passwordStrengthText.textContent = label;
+                passwordStrengthText.style.color = color;
+            });
+        }
+
+        // Check if localStorage is available
+        function isLocalStorageAvailable() {
+            try {
+                const test = 'test';
+                localStorage.setItem(test, test);
+                localStorage.removeItem(test);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        // Safe storage function that tries localStorage first, then sessionStorage, then cookies
+        function safeStorageSet(key, value) {
+            try {
+                if (isLocalStorageAvailable()) {
+                    localStorage.setItem(key, value);
+                    return true;
+                } else if (typeof sessionStorage !== 'undefined') {
+                    sessionStorage.setItem(key, value);
+                    return true;
+                } else {
+                    // Fallback to cookies
+                    document.cookie = `${key}=${encodeURIComponent(value)}; path=/; max-age=86400`; // 24 hours
+                    return true;
+                }
+            } catch (e) {
+                console.warn('Storage not available:', e);
+                return false;
+            }
+        }
+
+        function safeStorageGet(key) {
+            try {
+                if (isLocalStorageAvailable()) {
+                    return localStorage.getItem(key);
+                } else if (typeof sessionStorage !== 'undefined') {
+                    return sessionStorage.getItem(key);
+                } else {
+                    // Fallback to cookies
+                    const nameEQ = key + "=";
+                    const ca = document.cookie.split(';');
+                    for (let i = 0; i < ca.length; i++) {
+                        let c = ca[i];
+                        while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                        if (c.indexOf(nameEQ) === 0) return decodeURIComponent(c.substring(nameEQ.length, c.length));
+                    }
+                    return null;
+                }
+            } catch (e) {
+                console.warn('Storage not available:', e);
+                return null;
+            }
+        }
+
+        // Check localStorage availability on page load
+        if (!isLocalStorageAvailable()) {
+            console.warn('localStorage is not available. This might be due to accessing the file directly via file:// protocol.');
+            console.warn('Please access this page through a web server (e.g., http://localhost/Azouko_Tech/frontend/pages/auth.html)');
+            
+            // Show the notice to the user
+            const localStorageNotice = document.getElementById('localStorageNotice');
+            if (localStorageNotice) {
+                localStorageNotice.classList.remove('hidden');
+            }
+        }
+
+        // Custom Alert Function
+        function showCustomAlert({ title = "Alert", message = "", icon = "fa-exclamation-triangle", iconColor = "#16d1db" }) {
+            customAlertTitle.textContent = title;
+            customAlertMessage.textContent = message;
+            customAlertIcon.className = `fas ${icon} text-2xl`;
+            customAlertIcon.style.color = iconColor;
+            customAlert.classList.remove('hidden');
+        }
+        function hideCustomAlert() {
+            customAlert.classList.add('hidden');
+        }
+        customAlertClose.addEventListener('click', hideCustomAlert);
+        customAlertX.addEventListener('click', hideCustomAlert);
+
+        // Form switching
+        switchToSignUp.addEventListener('click', () => {
+            loginForm.classList.add('hidden');
+            signUpForm.classList.remove('hidden');
+        });
+
+        switchToSignIn.addEventListener('click', () => {
+            signUpForm.classList.add('hidden');
+            loginForm.classList.remove('hidden');
+        });
+
+        // Language toggle
+        languageToggle.addEventListener('click', () => {
+            const currentLang = languageToggle.textContent;
+            if (currentLang === 'EN') {
+                languageToggle.textContent = 'FR';
+                // Add French language logic here
+            } else {
+                languageToggle.textContent = 'EN';
+                // Add English language logic here
+            }
+        });
+
+        // Login form submission
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                showCustomAlert({
+                    title: "Missing Fields",
+                    message: "Please fill in all fields.",
+                    icon: "fa-exclamation-circle",
+                    iconColor: "#ffb300"
+                });
+                return;
+            }
+            
+            // Show loading overlay
+            loadingOverlay.classList.remove('hidden');
+            
+            try {
+                console.log('Sending login request to:', '../../backend/api/auth.php');
+                console.log('Request payload:', { action: 'login', username: username, password: password });
+                
+                const response = await fetch('../../backend/api/auth.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        action: 'login',
+                        username: username,
+                        password: password
+                    })
+                });
+                
+                console.log('Response status:', response.status);
+                console.log('Response headers:', response.headers);
+                
+                const data = await response.json();
+                console.log('Response data:', data);
+                
+                if (data.success) {
+                    // Store user data using safe storage
+                    safeStorageSet('user', JSON.stringify(data.user));
+                    safeStorageSet('isLoggedIn', 'true');
+                    
+                    // Redirect based on user role
+                    if (data.user.role === 'admin') {
+                        window.location.href = 'admin.html';
+                    } else {
+                        window.location.href = 'dashboard.html';
+                    }
+                } else {
+                    // Show error message
+                    showCustomAlert({
+                        title: "Login Failed",
+                        message: data.message || "Login failed. Please check your credentials.",
+                        icon: "fa-times-circle",
+                        iconColor: "#ff4d4f"
+                    });
+                }
+                
+            } catch (error) {
+                console.error('Login error:', error);
+                showCustomAlert({
+                    title: "Error",
+                    message: "An error occurred during login. Please try again.",
+                    icon: "fa-bug",
+                    iconColor: "#ff4d4f"
+                });
+            } finally {
+                // Hide loading overlay
+                loadingOverlay.classList.add('hidden');
+            }
+        });
+
+        // Sign up form submission
+        signUpForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const username = signUpForm.querySelector('input[name="username"]').value;
+            const fullName = signUpForm.querySelector('input[name="fullName"]').value;
+            const email = signUpForm.querySelector('input[name="email"]').value;
+            const password = signUpForm.querySelector('input[name="password"]').value;
+            const confirmPassword = signUpForm.querySelector('input[name="confirmPassword"]').value;
+
+            if (!username || !fullName || !email || !password || !confirmPassword) {
+                showCustomAlert({
+                    title: "Missing Fields",
+                    message: "Please fill in all fields.",
+                    icon: "fa-exclamation-circle",
+                    iconColor: "#ffb300"
+                });
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showCustomAlert({
+                    title: "Password Mismatch",
+                    message: "Passwords do not match.",
+                    icon: "fa-unlink",
+                    iconColor: "#ff4d4f"
+                });
+                return;
+            }
+
+            // Show loading overlay
+            loadingOverlay.classList.remove('hidden');
+
+            try {
+                console.log('Sending registration request to:', '../../backend/api/auth.php');
+                const payload = {
+                    action: 'register',
+                    username: username,
+                    email: email,
+                    password: password,
+                    first_name: fullName.split(' ')[0] || fullName,
+                    last_name: fullName.split(' ').slice(1).join(' ') || fullName
+                };
+                console.log('Request payload:', payload);
+                
+                const response = await fetch('../../backend/api/auth.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                console.log('Response status:', response.status);
+                console.log('Response headers:', response.headers);
+                
+                const data = await response.json();
+                console.log('Response data:', data);
+
+                if (data.success) {
+                    // Store user data using safe storage
+                    safeStorageSet('user', JSON.stringify(data.user));
+                    safeStorageSet('isLoggedIn', 'true');
+
+                    // Redirect based on user role
+                    if (data.user.role === 'admin') {
+                        window.location.href = 'dashboard.html'; // New users typically start as regular users
+                    } else {
+                        window.location.href = 'dashboard.html';
+                    }
+                } else {
+                    // Show error message
+                    showCustomAlert({
+                        title: "Sign Up Failed",
+                        message: data.message || "Sign up failed. Please try again.",
+                        icon: "fa-times-circle",
+                        iconColor: "#ff4d4f"
+                    });
+                }
+            } catch (error) {
+                console.error('Sign up error:', error);
+                showCustomAlert({
+                    title: "Error",
+                    message: "An error occurred during sign up. Please try again.",
+                    icon: "fa-bug",
+                    iconColor: "#ff4d4f"
+                });
+            } finally {
+                // Hide loading overlay
+                loadingOverlay.classList.add('hidden');
+            }
+        });
+    </script>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Azouko Tech Case Study - Our journey towards producing airplanes made in Cameroon. Learn about our vision, progress, and the impact of your support.">
+    <meta name="keywords" content="Azouko Tech case study, Cameroon aerospace, airplane manufacturing Cameroon, tech innovation Africa">
+    <meta name="author" content="Azouko Tech">
+    <meta name="robots" content="index, follow">
+    
+    <title>Case Study - Azouko Tech Vision for Cameroonian Aerospace</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+</head>
+<body class="bg-[#dce6e6] text-[#111212] font-sans">
+    <!-- Header -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-gray-200 sticky top-0 z-40">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <a href="../index.html" class="flex items-center">
+                    <div class="w-10 h-10 bg-[#16d1db] rounded-lg flex items-center justify-center mr-3">
+                        <i class="fas fa-rocket text-white text-xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-[#111212]">Azouko Tech</h1>
+                </a>
+            </div>
+
+            <!-- Navigation -->
+            <div class="hidden md:flex space-x-8">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="../index.html#contact" class="nav-link">Contact</a>
+              
+            </div>
+
+            <!-- Login Button -->
+            <a href="auth.html" class="cta-button text-sm px-4 py-2">
+                Login
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-20 bg-gradient-to-br from-[#16d1db] to-[#00b4d8] text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                Our Vision: Airplanes Made in Cameroon
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-4xl mx-auto">
+                A comprehensive look at our ambitious journey towards establishing Cameroon's first aerospace manufacturing capability
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#support" class="bg-white text-[#16d1db] px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-all duration-300">
+                    Support Our Vision
+                </a>
+                <a href="#timeline" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-[#16d1db] transition-all duration-300">
+                    View Timeline
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Statement -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-8 text-[#111212]">
+                    The Vision That Drives Us
+                </h2>
+                <div class="bg-gradient-to-r from-[#16d1db] to-[#00b4d8] p-8 rounded-2xl text-white">
+                    <blockquote class="text-2xl md:text-3xl font-semibold italic mb-6">
+                        "Our vision goes beyond just selling drones; we're committed to producing airplanes made in Cameroon in the long run."
+                    </blockquote>
+                    <p class="text-lg opacity-90">
+                        This isn't just a business goal—it's a national mission to establish Cameroon as a leader in African aerospace technology.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why This Matters -->
+    <section class="py-20 bg-[#dce6e6]">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-bold mb-16 text-center">
+                Why This Matters for Cameroon
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="w-16 h-16 bg-[#16d1db] rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-industry text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-center">Economic Development</h3>
+                    <p class="text-gray-600 text-center">
+                        Creating high-value manufacturing jobs and establishing Cameroon as a regional aerospace hub, contributing significantly to GDP growth and economic diversification.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="w-16 h-16 bg-[#16d1db] rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-center">Skills Development</h3>
+                    <p class="text-gray-600 text-center">
+                        Training local engineers, technicians, and professionals in cutting-edge aerospace technology, building a skilled workforce for the future.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="w-16 h-16 bg-[#16d1db] rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-flag text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-center">National Pride</h3>
+                    <p class="text-gray-600 text-center">
+                        Demonstrating Cameroon's technological capabilities on the global stage and inspiring future generations of innovators and entrepreneurs.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Current Progress -->
+    <section id="timeline" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-bold mb-16 text-center">
+                Our Journey So Far
+            </h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="relative">
+                    <!-- Timeline Line -->
+                    <div class="absolute left-8 top-0 bottom-0 w-1 bg-[#16d1db]"></div>
+                    
+                    <!-- Timeline Items -->
+                    <div class="space-y-12">
+                        <div class="flex items-start">
+                            <div class="w-16 h-16 bg-[#16d1db] rounded-full flex items-center justify-center text-white font-bold text-lg mr-8 relative z-10">
+                                2021
+                            </div>
+                            <div class="bg-gray-50 p-6 rounded-lg flex-1">
+                                <h3 class="text-xl font-bold mb-2">Company Foundation</h3>
+                                <p class="text-gray-600">
+                                    Azouko Tech was established with a clear vision to revolutionize technology in Cameroon, starting with drone technology and expanding into broader aerospace applications.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-16 h-16 bg-[#16d1db] rounded-full flex items-center justify-center text-white font-bold text-lg mr-8 relative z-10">
+                                2022
+                            </div>
+                            <div class="bg-gray-50 p-6 rounded-lg flex-1">
+                                <h3 class="text-xl font-bold mb-2">Technology Expansion</h3>
+                                <p class="text-gray-600">
+                                    Successfully launched Arduino kits, computer sales, and web development services, building the foundation for more complex technological ventures.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-16 h-16 bg-[#16d1db] rounded-full flex items-center justify-center text-white font-bold text-lg mr-8 relative z-10">
+                                2023
+                            </div>
+                            <div class="bg-gray-50 p-6 rounded-lg flex-1">
+                                <h3 class="text-xl font-bold mb-2">Research & Development</h3>
+                                <p class="text-gray-600">
+                                    Initiated research into aerospace manufacturing processes, established partnerships with international aerospace experts, and began planning for aircraft production facilities.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-16 h-16 bg-[#ff6b35] rounded-full flex items-center justify-center text-white font-bold text-lg mr-8 relative z-10">
+                                2024
+                            </div>
+                            <div class="bg-gray-50 p-6 rounded-lg flex-1">
+                                <h3 class="text-xl font-bold mb-2">Current Phase</h3>
+                                <p class="text-gray-600">
+                                    Actively seeking investment and partnerships to establish the first Cameroonian aircraft manufacturing facility. This is where your support makes the biggest difference.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-16 h-16 bg-gray-300 rounded-full flex items-center justify-center text-gray-600 font-bold text-lg mr-8 relative z-10">
+                                2025+
+                            </div>
+                            <div class="bg-gray-50 p-6 rounded-lg flex-1">
+                                <h3 class="text-xl font-bold mb-2">Future Vision</h3>
+                                <p class="text-gray-600">
+                                    With proper support and investment, we aim to produce our first Cameroonian-made aircraft, establishing the country as a leader in African aerospace manufacturing.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact of Support -->
+    <section class="py-20 bg-[#dce6e6]">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-bold mb-16 text-center">
+                The Impact of Your Support
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-[#16d1db] mb-4">500+</div>
+                    <h3 class="text-xl font-semibold mb-2">Direct Jobs</h3>
+                    <p class="text-gray-600">High-skilled employment opportunities in aerospace manufacturing</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-[#16d1db] mb-4">$50M+</div>
+                    <h3 class="text-xl font-semibold mb-2">Economic Impact</h3>
+                    <p class="text-gray-600">Annual contribution to Cameroon's GDP once operational</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-[#16d1db] mb-4">1000+</div>
+                    <h3 class="text-xl font-semibold mb-2">Indirect Jobs</h3>
+                    <p class="text-gray-600">Supporting industries and supply chain opportunities</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-[#16d1db] mb-4">10+</div>
+                    <h3 class="text-xl font-semibold mb-2">Aircraft/Year</h3>
+                    <p class="text-gray-600">Initial production capacity for regional markets</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section id="support" class="py-20 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-8">
+                Support Our Vision Today
+            </h2>
+            <p class="text-xl text-gray-600 mb-12 max-w-3xl mx-auto">
+                Your investment in Azouko Tech is an investment in Cameroon's future. Every contribution brings us closer to producing the first airplane made in Cameroon.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-gray-50 p-8 rounded-xl">
+                    <h3 class="text-2xl font-bold mb-4">Small Supporter</h3>
+                    <div class="text-3xl font-bold text-[#16d1db] mb-4">$50 - $500</div>
+                    <ul class="text-gray-600 mb-6 space-y-2">
+                        <li>• Recognition on our website</li>
+                        <li>• Regular project updates</li>
+                        <li>• Invitation to launch events</li>
+                    </ul>
+                    <button class="cta-button w-full">Support Now</button>
+                </div>
+                
+                <div class="bg-[#16d1db] p-8 rounded-xl text-white">
+                    <h3 class="text-2xl font-bold mb-4">Major Investor</h3>
+                    <div class="text-3xl font-bold mb-4">$1,000 - $10,000</div>
+                    <ul class="mb-6 space-y-2">
+                        <li>• All Small Supporter benefits</li>
+                        <li>• VIP factory tour access</li>
+                        <li>• Naming rights on equipment</li>
+                        <li>• Direct consultation meetings</li>
+                    </ul>
+                    <button class="bg-white text-[#16d1db] px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all duration-300 w-full">Invest Now</button>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl">
+                    <h3 class="text-2xl font-bold mb-4">Strategic Partner</h3>
+                    <div class="text-3xl font-bold text-[#16d1db] mb-4">$10,000+</div>
+                    <ul class="text-gray-600 mb-6 space-y-2">
+                        <li>• All Major Investor benefits</li>
+                        <li>• Board advisory position</li>
+                        <li>• Aircraft naming rights</li>
+                        <li>• Equity participation</li>
+                    </ul>
+                    <button class="cta-button w-full">Partner Now</button>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-r from-[#16d1db] to-[#00b4d8] p-8 rounded-2xl text-white">
+                <h3 class="text-2xl font-bold mb-4">Ready to Make History?</h3>
+                <p class="text-lg mb-6">
+                    Join us in building Cameroon's aerospace future. Contact us directly to discuss investment opportunities.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="mailto:azoukotech@gmail.com" class="bg-white text-[#16d1db] px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-all duration-300">
+                        <i class="fas fa-envelope mr-2"></i>Email Us
+                    </a>
+                    <a href="tel:+237687853410" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-[#16d1db] transition-all duration-300">
+                        <i class="fas fa-phone mr-2"></i>Call Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#111212] text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-[#16d1db] rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-rocket text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">Azouko Tech</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Leading Cameroonian technology company committed to innovation and national development through aerospace manufacturing.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="../index.html#about" class="footer-link">About Us</a></li>
+                        <li><a href="../index.html#products" class="footer-link">Products</a></li>
+                        <li><a href="../index.html#contact" class="footer-link">Contact</a></li>
+                        <li><a href="../index.html#invest" class="footer-link">Invest</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-envelope mr-2"></i>azoukotech@gmail.com</li>
+                        <li><i class="fas fa-phone mr-2"></i>(+237) 687 853 410</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Azouko Tech. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/main.js"></script>
+</body>
+</html> 

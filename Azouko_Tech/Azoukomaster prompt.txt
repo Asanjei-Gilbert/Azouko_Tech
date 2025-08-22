@@ -1,0 +1,114 @@
+**Prompt for Cursor AI: Azouko Tech Modern Slick Landing Page**
+
+**Objective:** Design and build a professional, SEO-tailored, modern, and slick landing page for "Azouko Tech," a Cameroonian technology company, incorporating smooth animations, specific brand aesthetics, and comprehensive user/admin workflows.
+
+**Target Audience:** Cameroonian consumers and potential investors/supporters.
+
+**Brand Identity:**
+*   **Company Name:** Azouko Tech
+*   **Vision:** "Our vision goes beyond just selling drones; we're committed to producing airplanes made in Cameroon in the long run."
+*   **Brand Colors:**
+    *   CTA Color: `#16d1db` (vibrant teal/cyan)
+    *   Text Color: `#111212` (near black)
+    *   Background Color: `#dce6e6` (light grey/blue)
+*   **Logo:** Placeholder for "Azouko Tech Logo" (ensure prominent placement in header and hero).
+
+**SEO Optimization (Cameroon Focus):**
+*   Optimize for fast loading speed and mobile responsiveness across various devices and network conditions common in Cameroon.
+*   Integrate relevant local keywords naturally throughout the content, such as "drones Cameroon," "tech company Cameroon," "web development Cameroon," "Arduino kits Cameroon," "computers Cameroon," "innovation made in Cameroon," "African tech solutions."
+*   Implement appropriate schema markup (e.g., LocalBusiness, Product, Service) to enhance search engine understanding.
+*   Ensure clear, semantic HTML structure for optimal crawlability and indexing.
+*   Implement `hreflang` tags for seamless French/English language switching.
+
+**Design Aesthetic & Animation:**
+*   **Overall Aesthetic:** Modern, slick, premium, and distinctly futuristic, conveying innovation and reliability.
+*   **Scrolling:** Implement smooth scrolling animations using GSAP (GreenSock Animation Platform) for a fluid and engaging user experience.
+*   **Dynamic Backgrounds (Hero Section & a Smaller Instance in Body):**
+    *   **Blob Design:** Consist of several organic, fluid shapes with a blurred, gradient-like color scheme that harmonizes with the brand palette. These blobs should move and morph slowly and subtly, creating a sense of dynamic calm and sophistication.
+    *   **Particle System:** Overlaying the blobs, implement a delicate particle system of small, slow-moving 'dust-like' particles that drift across the screen. This system should contribute to a sense of depth, a futuristic ambiance, and a premium aesthetic without being distracting.
+
+**Landing Page Sections (in logical flow):**
+
+1.  **Slick and Premium Futuristic Header:**
+    *   **Elements:** Prominent "Azouko Tech Logo" (left-aligned), sleek navigation links (right-aligned), and a language toggle button.
+    *   **Navigation Links:** "About Us," "Products," "Contact Us," "Invest."
+    *   **Language Toggle:** A clearly visible button (e.g., "Fre / Eng") allowing users to switch between French and English site versions.
+
+2.  **Modern Futuristic Hero Section:**
+    *   **Content:** A large, captivating headline that immediately conveys Azouko Tech's innovative spirit and value proposition. A concise sub-headline elaborating on the company's core mission or impact.
+    *   **Call-to-Action (CTA):** A prominent button with the text "Place Order," styled with `cta color=#16d1db`. This CTA should directly link to the unified sign-up or login page.
+    *   **Background:** The dynamic animated blob design with subtle particle system (as detailed in "Design Aesthetic & Animation").
+
+3.  **Products/Services Overview:**
+    *   **Display:** Visually appealing cards or modules for each service/product.
+    *   **Offerings:**
+        *   "Kits" (specifically mentioning Arduino boards)
+        *   "Computers"
+        *   "Drones"
+        *   "Web Development Services"
+    *   **Interaction:** Each card should have a brief, enticing description and a clear "Learn More" or "View Product" CTA, leading to detailed product/service pages (not part of this landing page build, but implied).
+
+4.  **Proof of Work / Portfolio Section:**
+    *   **Purpose:** To build credibility and showcase Azouko Tech's capabilities.
+    *   **Content:** Examples of successful projects, case studies, or client testimonials. Visually rich with high-quality images, short video snippets, or interactive elements.
+
+5.  **Slick About Us Section:**
+    *   **Narrative:** A compelling story about Azouko Tech's origins, mission, and unwavering commitment to its long-term vision of "producing airplanes made in Cameroon in the long run." This section should inspire trust and a sense of shared national pride.
+    *   **Team:** Optionally, a brief introduction to key team members (using modern, professional icons/illustrations).
+
+6.  **Invest/Support/Donate Section:**
+    *   **Copywriting:** Persuasive text that clearly articulates the "why" behind supporting Azouko Tech's vision. Emphasize the impact of investment/support on local innovation and the long-term goal of Cameroonian-made aircraft.
+    *   **CTA:** A prominent button labeled "Support Our Vision" (or similar), which directly links to the dedicated Case Study page.
+
+7.  **Case Study Page (Content & Purpose):**
+    *   **Objective:** To elaborate on the company's vision, progress, and the tangible impact of support. This page should serve as a powerful narrative to convert potential investors/donors.
+    *   **CTA:** A clear call to action prompting the user to click the "Support" button, which will direct them to the payment gateway page.
+
+8.  **Contact Us Section:**
+    *   **Essential Information:**
+        *   Email: `azoukotech@gmail.com`
+        *   Phone: `(+237)687853410`
+        *   PayPal (for direct support/payments): `azoukotech@gmail.com`
+    *   **Form:** A simple, modern contact form for inquiries.
+
+**Detailed User Workflow:**
+
+*   **Step 1: Landing Page Arrival:** User lands on the `Azouko Tech` homepage.
+*   **Step 2: Exploration:** User browses through sections (Hero, Products, Invest/Support/Donate).
+*   **Step 3: Call to Action (Initial):** User clicks "Place Order" (from Hero or Product sections).
+*   **Step 4: Authentication:** User is directed to a unified **Sign-Up / Login Page**.
+    *   **New User:** Fills out "Create Account" form (Name, Email, Password).
+    *   **Existing User:** Fills out "Login" form (Email, Password).
+*   **Step 5: Dashboard Access:** Upon successful sign-up or login, the user is directed to their personalized **User Dashboard**.
+    *   **Dashboard Features:**
+        *   **Notifications:** Displays announcements or updates from the admin.
+        *   **Donate/Support:** A dedicated section or button allowing users to contribute financially to Azouko Tech's vision (linking directly to a payment gateway, potentially pre-filling their email for PayPal).
+        *   **My Orders:** A clear overview of their past and current orders, indicating status (e.g., "Pending," "Purchased," "Shipped").
+        *   **Place New Order:** A prominent button to initiate a new product/service order.
+*   **Step 6: Initiating Order (from Dashboard):** User clicks "Place New Order" from the dashboard.
+*   **Step 7: Order Form:** User is directed to a comprehensive **Order Form**.
+    *   **Required Information:** Full Name, Email Address, Billing Address, Phone Number, Shipping Address (with option for "Same as Billing").
+    *   **Payment Methods:** Clearly presented options for:
+        *   **PayPal:** (linked to `azoukotech@gmail.com`)
+        *   **Orange Money:** (Cameroon-specific mobile money integration)
+        *   **MTN Mobile Money:** (Cameroon-specific mobile money integration)
+        *   **Card Payment:** (Secure integration for Visa/Mastercard transactions).
+
+**Detailed Admin Workflow:**
+
+*   **Step 1: Admin Login:** Secure login interface for administrators.
+*   **Step 2: Admin Dashboard Access:** Upon successful login, admin is directed to their dedicated dashboard.
+*   **Step 3: Dashboard Features:**
+            *   **View Orders:** A comprehensive list of all customer orders, with functionalities to filter, sort, and update order statuses.
+            *   **Give Announcement:** A tool to compose and publish notifications that appear on user dashboards (e.g., new product launches, system updates).
+            *   **Logout:** Secure logout functionality.
+
+**Technical Stack & Tools:**
+*   **Frontend Development:** HTML5 (semantic structure), CSS (Tailwind CSS for utility-first styling and rapid development), JavaScript (for interactive elements, form validation, API calls).
+*   **Animation Library:** GSAP (GreenSock Animation Platform) for all smooth scrolling effects and dynamic visual elements.
+*   **Backend Development:** PHP (robust, widely supported for web applications, suitable for handling user authentication, order processing, and database interactions).
+*   **Database Management:** PostgreSQL (Recommended for its advanced features, strong data integrity, extensibility, and scalability, which aligns with Azouko Tech's long-term vision of complex data management for airplane production).
+*   **UI/UX Framework:** Integrate principles from Shodan UI for a clean, intuitive, and efficient user interface.
+*   **Visual Assets:** Utilize modern, consistent icons (e.g., Font Awesome, Material Icons) and high-quality, futuristic illustrations that are relevant to Azouko Tech's services and vision. Ensure icons and illustrations are used judiciously and once needed to maintain a premium feel.
+
+** create a context file that contian every changes that has been made **

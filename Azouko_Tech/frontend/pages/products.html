@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products & Services - Azouko Tech</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Three.js for 3D -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/products-styles.css">
+</head>
+<body class="bg-gradient-to-br from-[#dce6e6] via-[#c8d8d8] to-[#b4caca] text-[#111212] font-sans">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-200">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Left Side - Logo and Language Toggle -->
+            <div class="flex items-center space-x-4">
+                <a href="../index.html" class="flex items-center">
+                    <div class="w-10 h-10 bg-[#16d1db] rounded-lg flex items-center justify-center mr-3">
+                        <i class="fas fa-rocket text-white text-xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-[#111212]">
+                        <span class="en-text">Azouko Tech</span>
+                        <span class="fr-text hidden">Azouko Tech</span>
+                    </h1>
+                </a>
+                <button id="languageToggle" class="bg-[#111212] text-white px-4 py-2 rounded-lg font-semibold hover:bg-opacity-80 transition-all duration-300">
+                    <span class="en-text">EN</span>
+                    <span class="fr-text hidden">FR</span>
+                </button>
+            </div>
+
+            <!-- Center Navigation -->
+            <div class="hidden md:flex space-x-8">
+                <a href="../index.html" class="nav-link">
+                    <span class="en-text">Home</span>
+                    <span class="fr-text hidden">Accueil</span>
+                </a>
+                <a href="about.html" class="nav-link">
+                    <span class="en-text">About Us</span>
+                    <span class="fr-text hidden">À Propos</span>
+                </a>
+                <a href="../index.html#contact" class="nav-link">
+                    <span class="en-text">Contact</span>
+                    <span class="fr-text hidden">Contact</span>
+                </a>
+                <a href="case-study.html" class="nav-link">
+                    <span class="en-text">Invest</span>
+                    <span class="fr-text hidden">Investir</span>
+                </a>
+            </div>
+
+            <!-- Right Side - Get Started Button and Mobile Menu -->
+            <div class="flex items-center space-x-4">
+                <a href="auth.html" class="cta-button text-sm px-4 py-2">
+                    <span class="en-text">Login</span>
+                    <span class="fr-text hidden">Connexion</span>
+                </a>
+                <button id="mobileMenuBtn" class="md:hidden text-[#111212] text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Navigation -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t border-gray-200">
+            <div class="container mx-auto px-4 py-4 space-y-4">
+                <a href="../index.html" class="block py-2 text-[#111212] hover:text-[#16d1db] transition-colors">
+                    <span class="en-text">Home</span>
+                    <span class="fr-text hidden">Accueil</span>
+                </a>
+                <a href="about.html" class="block py-2 text-[#111212] hover:text-[#16d1db] transition-colors">
+                    <span class="en-text">About Us</span>
+                    <span class="fr-text hidden">À Propos</span>
+                </a>
+                <a href="../index.html#contact" class="block py-2 text-[#111212] hover:text-[#16d1db] transition-colors">
+                    <span class="en-text">Contact</span>
+                    <span class="fr-text hidden">Contact</span>
+                </a>
+                <a href="../index.html#invest" class="block py-2 text-[#111212] hover:text-[#16d1db] transition-colors">
+                    <span class="en-text">Invest</span>
+                    <span class="fr-text hidden">Investir</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Animated Background Blobs -->
+        <div class="absolute inset-0 z-0">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+            <div id="particles" class="absolute inset-0"></div>
+        </div>
+
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                <span class="en-text">Our Products</span>
+                <span class="fr-text hidden">Nos Produits</span>
+                <span class="text-[#16d1db] block">
+                    <span class="en-text">& Services</span>
+                    <span class="fr-text hidden">& Services</span>
+                </span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-4xl mx-auto text-gray-700">
+                <span class="en-text">Explore our cutting-edge technology solutions with interactive 3D viewers and detailed specifications.</span>
+                <span class="fr-text hidden">Explorez nos solutions technologiques de pointe avec des visualiseurs 3D interactifs et des spécifications détaillées.</span>
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#drones" class="cta-button">
+                    <span class="en-text">View Drones</span>
+                    <span class="fr-text hidden">Voir les Drones</span>
+                </a>
+                <a href="#arduino" class="secondary-button">
+                    <span class="en-text">Arduino Kits</span>
+                    <span class="fr-text hidden">Kits Arduino</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-[#16d1db] text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Product Categories -->
+    <section id="products" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">
+                    <span class="en-text">Product Categories</span>
+                    <span class="fr-text hidden">Catégories de Produits</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    <span class="en-text">Discover our comprehensive range of innovative technology solutions</span>
+                    <span class="fr-text hidden">Découvrez notre gamme complète de solutions technologiques innovantes</span>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Drones -->
+                <div class="product-category-card" data-category="drones">
+                    <div class="category-icon">
+                        <i class="fas fa-drone text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">
+                        <span class="en-text">Drones</span>
+                        <span class="fr-text hidden">Drones</span>
+                    </h3>
+                    <p class="text-gray-600 mb-6">
+                        <span class="en-text">Advanced aerial technology for various applications</span>
+                        <span class="fr-text hidden">Technologie aérienne avancée pour diverses applications</span>
+                    </p>
+                    <div class="category-stats">
+                        <div class="stat">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">
+                                <span class="en-text">Models</span>
+                                <span class="fr-text hidden">Modèles</span>
+                            </span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">
+                                <span class="en-text">Projects</span>
+                                <span class="fr-text hidden">Projets</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arduino Kits -->
+                <div class="product-category-card" data-category="arduino">
+                    <div class="category-icon">
+                        <i class="fas fa-microchip text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">
+                        <span class="en-text">Arduino Kits</span>
+                        <span class="fr-text hidden">Kits Arduino</span>
+                    </h3>
+                    <p class="text-gray-600 mb-6">
+                        <span class="en-text">Complete development kits for electronics projects</span>
+                        <span class="fr-text hidden">Kits de développement complets pour projets électroniques</span>
+                    </p>
+                    <div class="category-stats">
+                        <div class="stat">
+                            <span class="stat-number">8</span>
+                            <span class="stat-label">
+                                <span class="en-text">Kits</span>
+                                <span class="fr-text hidden">Kits</span>
+                            </span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">100+</span>
+                            <span class="stat-label">
+                                <span class="en-text">Components</span>
+                                <span class="fr-text hidden">Composants</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Computers -->
+                <div class="product-category-card" data-category="computers">
+                    <div class="category-icon">
+                        <i class="fas fa-laptop text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">
+                        <span class="en-text">Computers</span>
+                        <span class="fr-text hidden">Ordinateurs</span>
+                    </h3>
+                    <p class="text-gray-600 mb-6">
+                        <span class="en-text">High-performance computing solutions for professionals</span>
+                        <span class="fr-text hidden">Solutions informatiques haute performance pour professionnels</span>
+                    </p>
+                    <div class="category-stats">
+                        <div class="stat">
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">
+                                <span class="en-text">Models</span>
+                                <span class="fr-text hidden">Modèles</span>
+                            </span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">
+                                <span class="en-text">Support</span>
+                                <span class="fr-text hidden">Support</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web Development -->
+                <div class="product-category-card" data-category="webdev">
+                    <div class="category-icon">
+                        <i class="fas fa-code text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">
+                        <span class="en-text">Web Development</span>
+                        <span class="fr-text hidden">Développement Web</span>
+                    </h3>
+                    <p class="text-gray-600 mb-6">
+                        <span class="en-text">Custom web solutions and digital transformation</span>
+                        <span class="fr-text hidden">Solutions web personnalisées et transformation numérique</span>
+                    </p>
+                    <div class="category-stats">
+                        <div class="stat">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">
+                                <span class="en-text">Projects</span>
+                                <span class="fr-text hidden">Projets</span>
+                            </span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">
+                                <span class="en-text">Success</span>
+                                <span class="fr-text hidden">Succès</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Drones Section -->
+    <section id="drones" class="py-20 bg-gradient-to-r from-[#16d1db]/10 to-[#00b4d8]/10">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">
+                    <span class="en-text">Drone Technology</span>
+                    <span class="fr-text hidden">Technologie de Drones</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    <span class="en-text">Advanced aerial solutions for commercial and recreational use</span>
+                    <span class="fr-text hidden">Solutions aériennes avancées pour usage commercial et récréatif</span>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+                <!-- 3D Viewer -->
+                <div class="product-viewer-container">
+                    <div id="drone3DViewer" class="product-3d-viewer"></div>
+                    <div class="viewer-controls">
+                        <button class="control-btn" data-view="front">
+                            <span class="en-text">Front</span>
+                            <span class="fr-text hidden">Avant</span>
+                        </button>
+                        <button class="control-btn" data-view="side">
+                            <span class="en-text">Side</span>
+                            <span class="fr-text hidden">Côté</span>
+                        </button>
+                        <button class="control-btn" data-view="top">
+                            <span class="en-text">Top</span>
+                            <span class="fr-text hidden">Haut</span>
+                        </button>
+                        <button class="control-btn" data-view="rotate">
+                            <span class="en-text">Rotate</span>
+                            <span class="fr-text hidden">Rotation</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <h3 class="text-3xl font-bold mb-6 text-[#16d1db]">
+                        <span class="en-text">Azouko Drone Pro X1</span>
+                        <span class="fr-text hidden">Drone Azouko Pro X1</span>
+                    </h3>
+                    <p class="text-lg text-gray-700 mb-8">
+                        <span class="en-text">Our flagship commercial drone featuring advanced flight control systems, high-resolution cameras, and extended battery life for professional applications.</span>
+                        <span class="fr-text hidden">Notre drone commercial phare avec des systèmes de contrôle de vol avancés, des caméras haute résolution et une autonomie prolongée pour applications professionnelles.</span>
+                    </p>
+                    
+                    <!-- Specifications -->
+                    <div class="specifications-grid">
+                        <div class="spec-item">
+                            <div class="spec-icon">
+                                <i class="fas fa-battery-full"></i>
+                            </div>
+                            <div class="spec-content">
+                                <h4 class="spec-title">
+                                    <span class="en-text">Battery Life</span>
+                                    <span class="fr-text hidden">Autonomie</span>
+                                </h4>
+                                <p class="spec-value">45 minutes</p>
+                            </div>
+                        </div>
+                        
+                        <div class="spec-item">
+                            <div class="spec-icon">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <div class="spec-content">
+                                <h4 class="spec-title">
+                                    <span class="en-text">Camera</span>
+                                    <span class="fr-text hidden">Caméra</span>
+                                </h4>
+                                <p class="spec-value">4K Ultra HD</p>
+                            </div>
+                        </div>
+                        
+                        <div class="spec-item">
+                            <div class="spec-icon">
+                                <i class="fas fa-ruler"></i>
+                            </div>
+                            <div class="spec-content">
+                                <h4 class="spec-title">
+                                    <span class="en-text">Range</span>
+                                    <span class="fr-text hidden">Portée</span>
+                                </h4>
+                                <p class="spec-value">5 km</p>
+                            </div>
+                        </div>
+                        
+                        <div class="spec-item">
+                            <div class="spec-icon">
+                                <i class="fas fa-weight"></i>
+                            </div>
+                            <div class="spec-content">
+                                <h4 class="spec-title">
+                                    <span class="en-text">Payload</span>
+                                    <span class="fr-text hidden">Charge</span>
+                                </h4>
+                                <p class="spec-value">2.5 kg</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 mt-8">
+                        <button class="cta-button">
+                            <span class="en-text">Order Now</span>
+                            <span class="fr-text hidden">Commander</span>
+                        </button>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Drone Models -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+                <!-- Azouko Drone Pro X1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="../assets/drone.jpg" alt="Azouko Drone Pro X1">
+                    </div>
+                    <div class="product-details">
+                        <h4 class="text-xl font-bold mb-2">
+                            <span class="en-text">Azouko Drone Pro X1</span>
+                            <span class="fr-text hidden">Drone Azouko Pro X1</span>
+                        </h4>
+                        <p class="text-gray-600 mb-4">
+                            <span class="en-text">Flagship commercial drone with 4K camera</span>
+                            <span class="fr-text hidden">Drone commercial phare avec caméra 4K</span>
+                        </p>
+                        <div class="product-price">$899</div>
+                        <button class="cta-button mt-4 w-full" onclick="testJavaScript()">
+                            <span class="en-text">Buy</span>
+                            <span class="fr-text hidden">Buy</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="../assets/drone-in_air.jpg" alt="Drone Model 2">
+                    </div>
+                    <div class="product-details">
+                        <h4 class="text-xl font-bold mb-2">
+                            <span class="en-text">Azouko Mini Drone</span>
+                            <span class="fr-text hidden">Drone Mini Azouko</span>
+                        </h4>
+                        <p class="text-gray-600 mb-4">
+                            <span class="en-text">Compact and portable for beginners</span>
+                            <span class="fr-text hidden">Compact et portable pour débutants</span>
+                        </p>
+                        <div class="product-price">$299</div>
+                        <button class="cta-button mt-4 w-full" onclick="testJavaScript()">
+                            <span class="en-text">Buy</span>
+                            <span class="fr-text hidden">Buy</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="../assets/dark_drone_phot.jpg" alt="Drone Model 3">
+                    </div>
+                    <div class="product-details">
+                        <h4 class="text-xl font-bold mb-2">
+                            <span class="en-text">Azouko Racing Drone</span>
+                            <span class="fr-text hidden">Drone de Course Azouko</span>
+                        </h4>
+                        <p class="text-gray-600 mb-4">
+                            <span class="en-text">High-speed performance for racing</span>
+                            <span class="fr-text hidden">Performance haute vitesse pour la course</span>
+                        </p>
+                        <div class="product-price">$599</div>
+                        <button class="cta-button mt-4 w-full" onclick="testJavaScript()">
+                            <span class="en-text">Buy</span>
+                            <span class="fr-text hidden">Buy</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#111212] text-white py-16 relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-[#16d1db] rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-rocket text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">Azouko Tech</h3>
+                    </div>
+                    <p class="text-lg mb-6 text-gray-300">
+                        <span class="en-text">Leading Cameroonian technology company specializing in drones, Arduino kits, computers, and web development. Our vision goes beyond just selling drones; we're committed to producing airplanes made in Cameroon.</span>
+                        <span class="fr-text hidden">Entreprise technologique camerounaise leader spécialisée dans les drones, kits Arduino, ordinateurs et développement web. Notre vision va au-delà de la simple vente de drones ; nous nous engageons à produire des avions fabriqués au Cameroun.</span>
+                    </p>
+                    <div class="flex space-x-4 social-links">
+                        <a href="#" class="w-10 h-10 bg-[#16d1db] rounded-full flex items-center justify-center hover:bg-opacity-80 transition-all duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-[#16d1db] rounded-full flex items-center justify-center hover:bg-opacity-80 transition-all duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-[#16d1db] rounded-full flex items-center justify-center hover:bg-opacity-80 transition-all duration-300">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-[#16d1db] rounded-full flex items-center justify-center hover:bg-opacity-80 transition-all duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6">
+                        <span class="en-text">Quick Links</span>
+                        <span class="fr-text hidden">Liens Rapides</span>
+                    </h4>
+                    <ul class="space-y-3">
+                        <li><a href="../index.html" class="hover:text-[#16d1db] transition-colors">
+                            <span class="en-text">Home</span>
+                            <span class="fr-text hidden">Accueil</span>
+                        </a></li>
+                        <li><a href="../pages/about.html" class="hover:text-[#16d1db] transition-colors">
+                            <span class="en-text">About Us</span>
+                            <span class="fr-text hidden">À Propos</span>
+                        </a></li>
+                        <li><a href="#products" class="hover:text-[#16d1db] transition-colors">
+                            <span class="en-text">Products</span>
+                            <span class="fr-text hidden">Produits</span>
+                        </a></li>
+                        <li><a href="../index.html#contact" class="hover:text-[#16d1db] transition-colors">
+                            <span class="en-text">Contact</span>
+                            <span class="fr-text hidden">Contact</span>
+                        </a></li>
+                        <li><a href="../index.html#invest" class="hover:text-[#16d1db] transition-colors">
+                            <span class="en-text">Invest</span>
+                            <span class="fr-text hidden">Investir</span>
+                        </a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6">
+                        <span class="en-text">Contact Info</span>
+                        <span class="fr-text hidden">Informations de Contact</span>
+                    </h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3 text-[#16d1db]"></i>
+                            <span>Douala, Cameroon</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-[#16d1db]"></i>
+                            <span>+237 XXX XXX XXX</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-[#16d1db]"></i>
+                            <span>info@azouko.tech</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 Azouko Tech. All rights reserved. | Made with ❤️ in Cameroon</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Back to Top Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button id="floatingBackToTop" class="bg-[#16d1db] text-white w-14 h-14 rounded-full shadow-lg hover:bg-opacity-80 transition-all duration-300 flex items-center justify-center">
+            <i class="fas fa-chevron-up text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/products.js"></script>
+</body>
+</html>
